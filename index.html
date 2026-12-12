@@ -4,16 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة تكاليف الزواج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.8}
-  a.btn{display:inline-block;background:#1f6feb;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+:root{--navy:#0b3d5c;--gold:#c9a227;--bg:#f4efe4;--ink:#1f2328}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.8}
+.frame{max-width:820px;margin:auto;background:#fffdf8;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #0b3d5c22}
+header{background:var(--navy);color:#fff;text-align:center;padding:36px 20px}
+h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900}
+.dates{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.dates span{border:1px solid var(--gold);border-radius:99px;padding:2px 14px;font-size:.9rem}
+main{padding:28px}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:6px}
+ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+li{border:1px solid #e6dcc0;border-radius:10px;padding:14px;background:#fff}
+li b{display:block;color:var(--navy)}
+img{width:100%;height:auto;border:1px solid #ddd;border-radius:10px}
+.cta{text-align:center;margin:28px 0 8px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:99px;border:2px solid var(--gold)}
+.btn:hover{background:#125a85}
+footer{text-align:center;font-size:.85rem;color:#666;padding:0 20px 24px}
 </style>
 </head>
 <body>
-  <h1>حاسبة تكاليف الزواج في سوريا</h1>
-  <p>جدول يحسب المهر والعرس والفرش والإيجار ومدة الادخار حسب راتبك. غيّر الخلايا الصفراء فقط.</p>
-  <p><a class="btn" href="mahr.ods" download>تحميل الملف (ODS)</a></p>
-  <p>يُفتح ببرنامج LibreOffice Calc المجاني.</p>
-  <p><small>الأرقام تقديرية (كانون الأول 2026)، تحقق من أسعار منطقتك.</small></p>
+<div class="frame">
+  <header>
+    <h1>حاسبة تكاليف الزواج في سوريا</h1>
+    <p>كم تحتاج؟ ومتى تصل؟ جواب سريع بناءً على دخلك.</p>
+    <div class="dates">
+      <span>تاريخ النشر: <time datetime="2026-12-12">12 كانون الأول 2026</time></span>
+      <span>آخر تعديل: <time datetime="2026-12-12">12 كانون الأول 2026</time></span>
+    </div>
+  </header>
+  <main>
+    <h2>المزايا</h2>
+    <ul>
+      <li><b>نتيجة واضحة</b>التكلفة الكلية وعدد السنوات في أعلى الصفحة.</li>
+      <li><b>حساب تلقائي</b>غيّر دخلك أو منطقتك فيتحدث كل شيء.</li>
+      <li><b>رسوم بيانية</b>توزيع المصاريف، والمدخرات عبر الزمن.</li>
+      <li><b>أسعار قابلة للتعديل</b>كلها في أسفل الورقة نفسها.</li>
+    </ul>
+    <h2>معاينة</h2>
+    <img src="preview.png" alt="صورة من جدول الحاسبة مع الرسوم البيانية">
+    <div class="cta">
+      <a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a>
+      <p>تُفتح ببرنامج LibreOffice Calc المجاني.</p>
+    </div>
+  </main>
+  <footer>الأرقام تقديرية، تحقق من أسعار منطقتك.</footer>
+</div>
 </body>
 </html>
