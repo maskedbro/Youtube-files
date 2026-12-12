@@ -2,7 +2,7 @@
 
 # حاسبة تكاليف الزواج في سوريا
 
-## 🔗 [افتح الحاسبة](https://USERNAME.github.io/mahr-calculator/) · [منزل الزوجية والعفش](https://USERNAME.github.io/mahr-calculator/house.html)
+## 🔗 [افتح الحاسبة](https://maskedbro.github.io/Youtube-files/index.html) · [منزل الزوجية والعفش](https://maskedbro.github.io/Youtube-files/house.html)
 
 ![معاينة](preview.png)
 
