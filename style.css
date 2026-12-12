@@ -34,3 +34,5 @@ svg.line{width:100%;height:auto;direction:ltr;font-size:14px}
 .bad{color:#a3341f;font-weight:700}
 .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:8px 30px;border-radius:99px;border:2px solid var(--gold)}
 .center{text-align:center}
+.lucky{font-size:1.4rem;text-align:center;background:#d9f0e0;border:2px solid var(--gold);border-radius:14px;padding:16px}
+button{font:inherit;padding:2px 18px;border-radius:99px;border:1px solid var(--gold);background:#fff;cursor:pointer}
