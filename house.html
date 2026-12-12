@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>منزل الزوجية والعفش</title>
+</head>
+<body>
+<div class="frame">
+<header><h1>منزل الزوجية والعفش</h1><div class="nav"><a href="index.html">العودة إلى الحاسبة</a></div></header>
+<main>
+<h2>تفاصيل العفش حسب المستوى</h2>
+<p class="note">الأسعار بالدولار وتقديرية. الشرطة تعني أن القطعة غير مشمولة.</p>
+<div class="scroll"><table id="ft"></table></div>
+<h2>ماذا يعني كل مستوى؟</h2>
+<p><b>مستعمل أساسي:</b> قطع مستعملة للضروريات فقط، دون مايكرويف أو جلاية.</p>
+<p><b>متوسط أساسي:</b> الضروريات جديدة.</p>
+<p><b>متوسط كامل:</b> أغلب احتياجات المنزل، ومنها الطاقة الشمسية.</p>
+<p><b>مرتفع كامل:</b> منزل مرفّه.</p>
+<h2>إيجار منزل الزوجية</h2>
+<div class="scroll"><table id="rt"></table></div>
+</main>
+</div>
+<script src="data.js"></script>
+<script>
+const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`,fmt=n=>n?n.toLocaleString("en-US"):"—";
+let h=row(["القطعة",...FURN_LEVELS],"","th"),last="";
+for(const r of FURN){if(r[0]!==last){last=r[0];h+=`<tr><td colspan="5" class="on"><b>${last}</b></td></tr>`;}h+=row([r[1],...r.slice(2).map(fmt)]);}
+document.getElementById("ft").innerHTML=h+row(["المجموع",...FURN_LEVELS.map((_,i)=>fmt(furnTotal(i)))],"sum");
+document.getElementById("rt").innerHTML=row(["المنطقة","شهرياً ($)","سنوياً ($)"],"","th")+Object.entries(AREAS).map(([a,r])=>row([a,fmt(r),fmt(r*12)])).join("");
+</script>
+</body>
+</html>
