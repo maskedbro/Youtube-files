@@ -23,6 +23,19 @@ img{width:100%;height:auto;border:1px solid #ddd;border-radius:10px}
 .cta{text-align:center;margin:28px 0 8px}
 .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:99px;border:2px solid var(--gold)}
 .btn:hover{background:#125a85}
+.ctl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ctl label{font-weight:700;color:var(--navy);display:block}
+.ctl input,.ctl select{width:100%;font:inherit;padding:8px;border:1px solid #d8cba0;border-radius:8px;background:#fff}
+.ctl input[type=range]{padding:0;border:0;accent-color:var(--navy)}
+.big{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:22px 0}
+.big div{text-align:center;border-radius:14px;padding:16px;border:1px solid var(--gold);background:#fff1c2}
+.big div+div{background:#d9f0e0}
+.big strong{display:block;font-size:2.4rem;font-weight:900;color:var(--navy)}
+.donut{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.donut svg{width:220px}.legend{list-style:none;display:block;margin:0}.legend li{border:0;background:none;padding:2px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px}
+svg.line{width:100%;height:auto;direction:ltr;font-size:13px}
+.note{font-size:.9rem;color:#555}
 footer{text-align:center;font-size:.85rem;color:#666;padding:0 20px 24px}
 </style>
 </head>
@@ -37,6 +50,20 @@ footer{text-align:center;font-size:.85rem;color:#666;padding:0 20px 24px}
     </div>
   </header>
   <main>
+    <h2>جرّب دخلك الآن</h2>
+    <p class="note">المصروف الشهري مفترض 100$ فقط.</p>
+    <div class="ctl">
+      <div><label for="inc">الدخل الشهري: <output id="incv"></output>$</label><input id="inc" type="range" min="100" max="1500" step="10" value="200"></div>
+      <div><label for="area">المنطقة</label><select id="area"></select></div>
+      <div><label for="lvl">المستوى</label><select id="lvl"><option value="0">متواضع</option><option value="1">متوسط</option><option value="2">مرتفع</option></select></div>
+      <div><label for="inf">زيادة الأسعار سنوياً (%)</label><input id="inf" type="number" min="0" max="50" value="5"></div>
+    </div>
+    <div class="big" aria-live="polite"><div>المال المطلوب اليوم<strong id="total"></strong></div><div>المدة اللازمة<strong id="years"></strong><span id="need"></span></div></div>
+    <h2>أين يذهب المال؟</h2>
+    <div class="donut"><svg id="pie" viewBox="0 0 42 42" role="img" aria-label="توزيع التكاليف"></svg><ul class="legend" id="leg"></ul></div>
+    <h2>النسبة المحققة عبر الزمن</h2>
+    <svg class="line" id="line" viewBox="0 0 600 300" role="img" aria-label="النسبة المئوية المحققة حسب السنوات"></svg>
+    <p class="note">المحور العمودي: نسبة ما جمعته من المال المطلوب. ينحني الخط لأن الأسعار ترتفع مع الوقت، وعند 0% زيادة يصبح مستقيماً.</p>
     <h2>المزايا</h2>
     <ul>
       <li><b>نتيجة واضحة</b>التكلفة الكلية وعدد السنوات في أعلى الصفحة.</li>
@@ -44,8 +71,6 @@ footer{text-align:center;font-size:.85rem;color:#666;padding:0 20px 24px}
       <li><b>رسوم بيانية</b>توزيع المصاريف، والمدخرات عبر الزمن.</li>
       <li><b>أسعار قابلة للتعديل</b>كلها في أسفل الورقة نفسها.</li>
     </ul>
-    <h2>معاينة</h2>
-    <img src="preview.png" alt="صورة من جدول الحاسبة مع الرسوم البيانية">
     <div class="cta">
       <a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a>
       <p>تُفتح ببرنامج LibreOffice Calc المجاني.</p>
@@ -53,5 +78,38 @@ footer{text-align:center;font-size:.85rem;color:#666;padding:0 20px 24px}
   </main>
   <footer>الأرقام تقديرية، تحقق من أسعار منطقتك.</footer>
 </div>
+<script>
+const AREAS={"دمشق - راقية":[400,600,800],"دمشق - متوسطة":[200,300,400],"دمشق - شعبية":[100,150,200],"حلب":[250,350,500],"محافظات أخرى":[50,100,150]};
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-US");
+for(const a in AREAS)$("area").add(new Option(a,a,false,a==="دمشق - شعبية"));
+const COL=["#c9a227","#b5523b","#0b3d5c","#4f8a6d","#8d7bb0"],NAMES=["المهر (ذهب مقدم)","العرس والملبوس","فرش البيت","إيجار سنة","احتياطي 10%"];
+function calc(){
+  const inc=+$("inc").value,l=+$("lvl").value,i=Math.max(0,+$("inf").value||0)/100,save=Math.max(0,inc-100);
+  const p=[[2.5,3.75,5][l]*8*108,[1000,2250,4000][l],[2000,3500,5000][l],AREAS[$("area").value][l]*12];
+  p.push(p.reduce((a,b)=>a+b)*0.1);
+  const C=p.reduce((a,b)=>a+b);
+  let m=0;while(m<=600&&save*m<C*Math.pow(1+i,m/12))m++;
+  const y=m<=600?m/12:null;
+  $("incv").textContent=inc;$("total").textContent=fmt(C)+" $";
+  $("years").textContent=y===null?(save?"أكثر من 50 سنة":"لا يوجد ادخار"):y.toFixed(1)+" سنة";
+  $("need").textContent="للوصول خلال 3 سنوات: دخل "+fmt(C*Math.pow(1+i,3)/36+100)+"$";
+  let off=25,s="";
+  p.forEach((v,k)=>{const q=v/C*100;s+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${COL[k]}" stroke-width="7" stroke-dasharray="${q} ${100-q}" stroke-dashoffset="${off}"/>`;off-=q;});
+  $("pie").innerHTML=s;
+  $("leg").innerHTML=p.map((v,k)=>`<li><i style="background:${COL[k]}"></i>${NAMES[k]}: ${fmt(v)}$ (${Math.round(v/C*100)}%)</li>`).join("");
+  const N=y===null?20:Math.max(1,Math.ceil(y*1.2)),X=t=>55+t/N*525,Y=q=>255-q*230;
+  let g="";
+  for(const q of [0,.25,.5,.75,1])g+=`<line x1="55" x2="580" y1="${Y(q)}" y2="${Y(q)}" stroke="#ddd"/><text x="47" y="${Y(q)+4}" text-anchor="end">${q*100}%</text>`;
+  const st=Math.max(1,Math.ceil(N/10));
+  for(let t=0;t<=N;t+=st)g+=`<text x="${X(t)}" y="275" text-anchor="middle">${t}</text>`;
+  let pts=[];for(let k=0;k<=200;k++){const t=N*k/200;pts.push(X(t)+","+Y(Math.min(1,save*12*t/(C*Math.pow(1+i,t)))));}
+  g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#0b3d5c" stroke-width="4"/>`;
+  if(y!==null)g+=`<circle cx="${X(y)}" cy="${Y(1)}" r="7" fill="#c9a227"/>`;
+  g+=`<text x="318" y="296" text-anchor="middle">السنوات</text>`;
+  $("line").innerHTML=g;
+}
+document.querySelectorAll(".ctl input,.ctl select").forEach(e=>e.addEventListener("input",calc));
+calc();
+</script>
 </body>
 </html>
