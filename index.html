@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <title>حاسبة تكاليف الزواج</title>
 </head>
 <body>
@@ -15,9 +15,9 @@
   <div class="nav"><a href="wedding.html">تكاليف الزواج</a><a href="house.html">منزل الزوجية والعفش</a><a href="#monthly">المصاريف الشهرية</a><a href="divorce.html">تكاليف الطلاق</a></div>
 </header>
 <main>
-<div class="top"><b>تنبيه:</b> معظم هذه التقديرات والنسب المئوية هي تقدير شخصي مبني على تجربتي في الحياة واطلاعي الشخصي، وسيتم تحديثها كل فترة لتكون أكثر دقة.</div>
+<div class="top green"><b>تنبيه:</b> معظم هذه التقديرات والنسب المئوية هي تقدير شخصي مبني على تجربتي في الحياة واطلاعي الشخصي، وسيتم تحديثها كل فترة لتكون أكثر دقة.</div>
 <div class="top"><b>الأصل في الزواج:</b> هدفه الأول السكينة والعفة، وليس المقارنة الاجتماعية ولا الرفاهية. حتى إنجاب الأطفال هو الهدف الثاني وليس الأول عند كثير من الناس.<br>والنبي ﷺ والصحابة لم يبالغوا في المهر رغم قدرتهم على المبالغة والمفاخرة. وكل المهر حق للمرأة، ويُفضَّل ألا يُفصل الذهب عن المهر، وأن يكون ضمن نطاق القدرة.</div>
-<div class="red"><b>معظم تكاليف الزواج مرتبطة بتأسيس المنزل وتحضيرات الزواج، والمشكلة العظمى سببها سوء الحالة الاقتصادية وليس طلبات الفتيات فقط. ولكن في هذه الفترة، تقدير الفتاة للظروف ووجودها كشريكة حياة حقيقية أمر ضروري وتُشكر عليه.</b></div>
+<div class="red"><b>معظم تكاليف الزواج مرتبطة بتأسيس المنزل وتحضيرات الزواج، والمشكلة العظمى سببها سوء الحالة الاقتصادية وليس طلبات الفتيات فقط. ولكن في هذه الفترة، تقدير الفتاة للظروف ووجودها كشريكة حياة حقيقية أمر ضروري وتُشكر عليه.<br>كما أن الشاب في كثير من الأحيان يشارك في مصروف أسرته، ويتأخر قبل أن يبدأ الادخار أصلاً.</b></div>
 <h2>بيانات الزواج</h2>
 <div class="ctl">
   <div><label for="area">منطقة سكن الزوجين</label><select id="area"></select></div>
@@ -35,15 +35,15 @@
 <p class="note center">متوسط عمر زواج الشباب حالياً بين 28 و32 سنة تقريباً.</p>
 
 <h2>دخل الشاب ومدة الادخار</h2>
-<div class="top">النسب في هذا القسم تخص الشباب بين 20 و28 سنة، وهي تقديرات تقريبية.</div>
+<div class="top">النسب في هذا القسم تخص الشباب <b>المحليين</b> بين 20 و28 سنة وليس المغتربين، وهي تقديرات تقريبية. ويفترض المصروف الشهري أن الشاب <b>يسكن مع أهله</b>.</div>
 <p class="note">مصروفك الحالي لا يدخل في تكلفة الزواج، بل في حساب المدة فقط.</p>
 <div class="ctl">
-  <div><label for="inc">الدخل الشهري: <output id="incv"></output>$</label><input id="inc" type="range" min="100" max="4000" step="25" value="200"></div>
-  <div><label for="exp">مصروفك الشهري الحالي: <output id="expv"></output>$</label><input id="exp" type="range" min="0" max="1000" step="5" value="100"></div>
+  <div><label for="inc">الدخل الشهري: <output id="incv"></output>$</label><input id="inc" type="range" min="100" max="4000" step="25" value="200"><div class="mini" id="incinfo"></div></div>
+  <div><label for="exp">مصروفك الشهري الحالي: <output id="expv"></output>$</label><input id="exp" type="range" min="0" max="1000" step="5" value="100"><div class="mini" id="expinfo"></div></div>
+  <div><label for="fam">مشاركتك في مصروف أسرتك: <output id="famv"></output>$</label><input id="fam" type="range" min="0" max="300" step="5" value="0"><div class="mini" id="faminfo"></div></div>
   <div><label for="have">مدخرات ومساعدة الأهل ($)</label><input id="have" type="number" min="0"></div>
   <div><label for="gifts">النقوط وهدايا الأقارب والأصدقاء ($)</label><input id="gifts" type="number" min="0"></div>
 </div>
-<p id="incinfo" class="hint"></p><p id="expinfo" class="hint"></p>
 <h2>أين يذهب المال؟</h2>
 <div class="donut"><svg id="pie" viewBox="0 0 42 42" role="img" aria-label="توزيع التكاليف"></svg><ul id="leg"></ul></div>
 <h3>مجموع طلبات الفتاة وأهلها</h3>
@@ -77,13 +77,13 @@
 <p class="center"><a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a></p>
 </main>
 </div>
-<script src="data.js?v=7"></script>
+<script src="data.js?v=8"></script>
 <script>
 const $=id=>document.getElementById(id),num=id=>Math.max(0,+$(id).value||0),fmt=n=>Math.round(n).toLocaleString("en-US");
 for(const a in AREAS)$("area").add(new Option(a,a,false,a==="دمشق - متوسطة"));
 GIRL.forEach((g,i)=>$("girl").add(new Option(`${g.n} (${g.pct}%)`,i)));
-const applyGirl=()=>{const g=GIRL[$("girl").value];$("gmode").value=g.sep;if(g.paid!==undefined)$("paid").value=g.paid;};
-$("girl").value=2;applyGirl();$("girl").addEventListener("input",()=>{applyGirl();calc();});
+const applyGirl=()=>{const g=GIRL[$("girl").value];$("gmode").value=g.sep;if(g.grams)$("grams").value=g.grams;if(g.paid!==undefined)$("paid").value=g.paid;};
+$("girl").value=3;applyGirl();$("girl").addEventListener("input",()=>{applyGirl();calc();});
 GUY.forEach((g,i)=>$("guy").add(new Option(g.n+" ("+g.pct+"%)",i)));
 const fillGuy=()=>{const u=GUY[$("guy").value];$("inc").value=u.inc;$("have").value=u.family;$("gifts").value=u.gifts;};
 fillGuy();$("guy").addEventListener("input",()=>{fillGuy();calc();});
@@ -91,10 +91,11 @@ FURN_LEVELS.forEach((n,i)=>$("furn").add(new Option(n,i)));$("furn").value=1;
 $("rent").value=AREAS[$("area").value];
 $("area").addEventListener("change",()=>{$("rent").value=AREAS[$("area").value];calc();});
 const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`;
-$("mt").innerHTML=row(["البند","القيمة ($)"],"","th")+MONTHLY.map((m,i)=>row([m[0],`<input id="m${i}" type="number" min="0" value="${m[1]}" aria-label="${m[0]}">`+(m[2]>1?` × ${m[2]}`:"")])).join("")+row(["الإيجار (من الأعلى)",'<span id="mrent"></span>'])+row(["المجموع الشهري",'<span id="mtot"></span>'],"sum");
+$("mt").innerHTML=row(["البند","القيمة ($)","% من المصروف","% من الدخل"],"","th")+MONTHLY.map((m,i)=>row([m[0],`<input id="m${i}" type="number" min="0" value="${m[1]}" aria-label="${m[0]}">`+(m[2]>1?` × ${m[2]}`:""),`<span id="pm${i}"></span>`,`<span id="pi${i}"></span>`])).join("")+row(["الإيجار (من الأعلى)",'<span id="mrent"></span>','<span id="pmr"></span>','<span id="pir"></span>'])+row(["المجموع الشهري",'<span id="mtot"></span>',"100%",'<span id="pit"></span>'],"sum");
+const day=v=>(Math.round(v/30*10)/10).toLocaleString("en-US");
 const COLG=["#b5523b","#d98c3f","#c9a227","#7a3e65","#e08a8a"],COLR=["#0b3d5c","#3f8fb0","#4f8a6d","#8d7bb0","#7d8b99"],COL=[...COLG,...COLR],COLM=["#c9a227","#d98c3f","#b5523b","#7a3e65","#0b3d5c","#4f8a6d","#3f8fb0","#8d7bb0"];
-function build(gi,sep,paid,f){
-  const g=GIRL[gi],rent0=num("rent"),rent=g.house?0:rent0,muq=g.mahr,muakh=g.mahr,gold=sep?num("grams")*num("gprice"):0;
+function build(gi,sep,paid,f,grams){
+  const g=GIRL[gi],rent0=num("rent"),rent=g.house?0:rent0,muq=g.mahr,muakh=g.mahr,gold=sep?(grams??num("grams"))*num("gprice"):0;
   const wv=weddingValues(gi),wed=wv.reduce((a,b)=>a+b,0),clothes=wv[2];
   const girl=[["المهر المقدم",paid?muq:0],["ذهب منفصل",gold],["بيت ملك",g.house||0],["سيارة",g.car||0],["فستان وتجهيزات العروس",clothes]];
   const rest=[["العرس والضيافة",wed-clothes],["العفش",furnTotal(f)],["إيجار سنة",rent*12],["سمسرة وتأمين",rent*2]];
@@ -111,21 +112,23 @@ function donut(sv,lg,items,total,cols,groups){
 function calc(){
   const gi=+$("girl").value,g=GIRL[gi],f=+$("furn").value,paid=+$("paid").value,sep=+$("gmode").value;
   $("gbox").style.display=sep?"":"none";
-  const b=build(gi,sep,paid,f),{rent0,rent,muq,muakh,gold,wed,clothes,items,G,C}=b;
-  const have=num("have")+num("gifts"),inc=+$("inc").value,save=inc-num("exp"),need=Math.max(0,C-have);
+  const b=build(gi,sep,paid,f,num("grams")),{rent0,rent,muq,muakh,gold,wed,clothes,items,G,C}=b;
+  const have=num("have")+num("gifts"),inc=+$("inc").value,save=inc-num("exp")-num("fam"),need=Math.max(0,C-have);
   const y=need===0?0:save>0?need/save/12:null,yg=save>0?G/save/12:null;
   $("incv").textContent=fmt(inc);$("rentv").textContent=fmt(rent0);$("expv").textContent=fmt(num("exp"));
   $("wait").textContent=(y===null||y>10)?"ملاحظة: مدة الانتظار تتجاوز 10 سنوات؛ إما أنك تختار الظروف أو الشريك الخاطئ، أو أنك ستتزوج في الجنة.":"";
   const ii=incInfo(inc),ei=expInfo(num("exp"));
-  $("incinfo").innerHTML=`دخل <b>${fmt(inc)}$</b> شهرياً: <b>${ii[1]}</b> · الفئة (${ii[4]}) تضم <b>${ii[2]}%</b> من الشباب، وتغطي مع ما دونها <b>${ii[3]}%</b> منهم`;
-  $("expinfo").innerHTML=`مصروف <b>${fmt(num("exp"))}$</b>: <b>${ei[1]}</b>`;
+  $("incinfo").innerHTML=`يعادل نحو <b>${day(inc)}$</b> يومياً<br><b>${ii[1]}</b> · الفئة (${ii[4]}) تضم <b>${ii[2]}%</b> من الشباب، وتغطي مع ما دونها <b>${ii[3]}%</b> منهم`;
+  $("expinfo").innerHTML=`يعادل نحو <b>${day(num("exp"))}$</b> يومياً<br><b>${ei[1]}</b>`;
+  const fi=famInfo(num("fam"));$("famv").textContent=fmt(num("fam"));
+  $("faminfo").innerHTML=`<b>${fi[1]}</b> · فئتك تضم <b>${fi[2]}%</b> من الشباب<br>نحو <b>${FAM_SHARE}%</b> من الشباب يشاركون بشكل ما، ومتوسط مشاركتهم المتوقع نحو <b>${FAM_AVG}$</b> شهرياً`;
   $("total").textContent=fmt(C)+" $";
   $("years").textContent=y===null?"لا يوجد ادخار":y===0?"جاهز الآن":y<1?Math.ceil(y*12)+" شهر":y.toFixed(1)+" سنة";
   $("save").textContent=save>0?"بادخار "+fmt(save)+"$ شهرياً":"مصروفك يساوي دخلك أو يزيد";
   $("age").textContent=y===null?"—":Math.round((23+y)*2)/2+" سنة";
   donut("pie","leg",items,C,COL,[["طلبات العروس وأهلها",0,5],["باقي التكاليف",5,items.length]]);
   $("girlt").innerHTML=row(["البند","المبلغ ($)","من تكلفة الزواج"],"","th")+b.girl.filter(x=>x[1]).map(x=>row([x[0],fmt(x[1]),Math.round(x[1]/C*100)+"%"])).join("")+row(["مجموع طلبات الفتاة وأهلها",fmt(G),Math.round(G/C*100)+"%"],"sum");
-  $("flex").innerHTML=row(["مستوى طلبات الفتاة","مجموع طلباتها ($)","تكلفة الزواج ($)","الفرق عن اختيارك ($)"],"","th")+GIRL.map((gg,i)=>{const bb=i===gi?b:build(i,gg.sep,gg.paid!==undefined?gg.paid:paid,f),d=bb.C-C;return row([`${gg.n} (${gg.pct}%)`,fmt(bb.G),fmt(bb.C),i===gi?"اختيارك":(d>0?"أكثر بـ ":"أقل بـ ")+fmt(Math.abs(d))],i===gi?"on":"");}).join("");
+  $("flex").innerHTML=row(["مستوى طلبات الفتاة","مجموع طلباتها ($)","تكلفة الزواج ($)","الفرق عن اختيارك ($)"],"","th")+GIRL.map((gg,i)=>{const bb=i===gi?b:build(i,gg.sep,gg.paid!==undefined?gg.paid:paid,f,gg.grams||num("grams")),d=bb.C-C;return row([`${gg.n} (${gg.pct}%)`,fmt(bb.G),fmt(bb.C),i===gi?"اختيارك":(d>0?"أكثر بـ ":"أقل بـ ")+fmt(Math.abs(d))],i===gi?"on":"");}).join("");
   // الخطان: الأزرق للمبلغ الكلي المطلوب منك، والأحمر لطلبات الفتاة وأهلها من ادخارك وحده
   const lucky=y!==null&&y<0.5;
   $("line").style.display=lucky||y===null?"none":"";
@@ -149,6 +152,8 @@ function calc(){
   const month=mitems.reduce((a,x)=>a+x[1],0),rest=inc-month;
   $("mrent").textContent=g.house?"0 (بيت ملك)":fmt(rent);$("mtot").textContent=fmt(month)+" $";
   donut("pie2","leg2",mitems,month,COLM);
+  const pc=(a,t)=>t>0?(Math.round(a/t*1000)/10)+"%":"—";
+  mitems.forEach((x,i)=>{const k=i<MONTHLY.length?i:"r";$("pm"+k).textContent=pc(x[1],month);$("pi"+k).textContent=pc(x[1],inc);});$("pit").textContent=pc(month,inc);
   $("surplus").className=rest<0?"bad":"";
   $("surplus").textContent=rest<0?`بدخل ${fmt(inc)}$ لديك عجز شهري ${fmt(-rest)}$ بعد الزواج.`:`بدخل ${fmt(inc)}$ يبقى لك ${fmt(rest)}$ شهرياً بعد الزواج.`;
   const st={girl:gi,paid,sep,grams:num("grams"),gprice:num("gprice")};lset("mstate",st);
