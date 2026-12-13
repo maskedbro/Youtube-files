@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <title>حاسبة تكاليف الزواج</title>
 </head>
 <body>
@@ -16,6 +16,7 @@
 </header>
 <main>
 <div class="top"><b>الأصل في الزواج:</b> هدفه الأول السكينة والعفة، وليس المقارنة الاجتماعية ولا الرفاهية. حتى إنجاب الأطفال هو الهدف الثاني وليس الأول عند كثير من الناس.<br>والنبي ﷺ والصحابة لم يبالغوا في المهر رغم قدرتهم على المبالغة والمفاخرة. وكل المهر حق للمرأة، ويُفضَّل ألا يُفصل الذهب عن المهر، وأن يكون ضمن نطاق القدرة.</div>
+<div class="red"><b>معظم تكاليف الزواج مرتبطة بتأسيس المنزل وتحضيرات الزواج، والمشكلة العظمى سببها سوء الحالة الاقتصادية وليس طلبات الفتيات فقط. ولكن في هذه الفترة، تقدير الفتاة للظروف ووجودها كشريكة حياة حقيقية أمر ضروري وتُشكر عليه.</b></div>
 <h2>بيانات الزواج</h2>
 <div class="ctl">
   <div><label for="area">منطقة سكن الزوجين</label><select id="area"></select></div>
@@ -33,6 +34,7 @@
 <p class="note center">متوسط عمر زواج الشباب حالياً بين 28 و32 سنة تقريباً.</p>
 
 <h2>دخل الشاب ومدة الادخار</h2>
+<div class="top">النسب في هذا القسم تخص الشباب بين 20 و28 سنة، وهي تقديرات تقريبية.</div>
 <p class="note">مصروفك الحالي لا يدخل في تكلفة الزواج، بل في حساب المدة فقط.</p>
 <div class="ctl">
   <div><label for="inc">الدخل الشهري: <output id="incv"></output>$</label><input id="inc" type="range" min="100" max="4000" step="25" value="200"></div>
@@ -68,7 +70,7 @@
 <p class="center"><a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a></p>
 </main>
 </div>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 const $=id=>document.getElementById(id),num=id=>Math.max(0,+$(id).value||0),fmt=n=>Math.round(n).toLocaleString("en-US");
 for(const a in AREAS)$("area").add(new Option(a,a,false,a==="دمشق - متوسطة"));
@@ -93,7 +95,7 @@ function calc(){
   items.push(["احتياطي 10%",items.reduce((a,x)=>a+x[1],0)*0.1]);
   const C=items.reduce((a,x)=>a+x[1],0),have=num("have")+num("gifts"),inc=+$("inc").value,save=inc-num("exp"),need=Math.max(0,C-have);
   const y=need===0?0:save>0?need/save/12:null;
-  $("incv").textContent=fmt(inc);$("rentv").textContent=fmt(rent);$("expv").textContent=fmt(num("exp"));$("wait").textContent=(y===null||y>10)?"ملاحظة: مدة الانتظار تتجاوز 10 سنوات؛ إما أنك تختار الظروف أو الشريك الخاطئ، أو أنك ستتزوج في الجنة.":"";const ii=incInfo(inc),ei=expInfo(num("exp"));$("incinfo").innerHTML=`دخل <b>${fmt(inc)}$</b> شهرياً: <b>${ii[1]}</b> · تضم هذه الفئة <b>${ii[2]}%</b> من الشباب`;$("expinfo").innerHTML=`مصروف <b>${fmt(num("exp"))}$</b>: <b>${ei[1]}</b>`;$("total").textContent=fmt(C)+" $";
+  $("incv").textContent=fmt(inc);$("rentv").textContent=fmt(rent);$("expv").textContent=fmt(num("exp"));$("wait").textContent=(y===null||y>10)?"ملاحظة: مدة الانتظار تتجاوز 10 سنوات؛ إما أنك تختار الظروف أو الشريك الخاطئ، أو أنك ستتزوج في الجنة.":"";const ii=incInfo(inc),ei=expInfo(num("exp"));$("incinfo").innerHTML=`دخل <b>${fmt(inc)}$</b> شهرياً: <b>${ii[1]}</b> · الفئة (${ii[4]}) تضم <b>${ii[2]}%</b> من الشباب، وتغطي مع ما دونها <b>${ii[3]}%</b> منهم`;$("expinfo").innerHTML=`مصروف <b>${fmt(num("exp"))}$</b>: <b>${ei[1]}</b>`;$("total").textContent=fmt(C)+" $";
   $("years").textContent=y===null?"لا يوجد ادخار":y===0?"جاهز الآن":y<1?Math.ceil(y*12)+" شهر":y.toFixed(1)+" سنة";
   $("save").textContent=save>0?"بادخار "+fmt(save)+"$ شهرياً":"مصروفك يساوي دخلك أو يزيد";
   $("age").textContent=y===null?"—":Math.round((23+y)*2)/2+" سنة";
