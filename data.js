@@ -2,10 +2,10 @@
 const AREAS={"دمشق - راقية":600,"دمشق - متوسطة":300,"دمشق - شعبية":150,"حلب":250,"محافظات أخرى":100};
 // متطلبات الفتاة المادية. mahr: المقدم (والمؤخر مثله). sep: 1 إذا كان الذهب ليس جزءاً من المهر. req: الذهب مطلوب. paid: 1 إذا كان المقدم مقبوضاً.
 const GIRL=[
-{n:"شريكة حياة وسند من البداية",mahr:2000,sep:0},
-{n:"متوسط",mahr:4000,sep:1},
-{n:"تطلب لصاً أو أخذ سنين حياتي",mahr:7000,sep:1,req:1,paid:1}];
-const GUY=[{n:"كادح شريف",inc:150,family:1500,gifts:500},{n:"متوسط",inc:300,family:3000,gifts:1000},{n:"لص أو منعم",inc:600,family:8000,gifts:3000}];
+{n:"شريكة حياة وتاج الرأس",pct:20,mahr:2000,sep:0},
+{n:"مرتفع",pct:50,mahr:4000,sep:1},
+{n:"لص أو فاسد أو سنين حياتي أو مصاري البابا",pct:30,mahr:7000,sep:1,req:1,paid:1}];
+const GUY=[{n:"كادح شريف",pct:60,inc:150,family:1500,gifts:500},{n:"متوسط",pct:30,inc:300,family:3000,gifts:1000},{n:"لص أو منعم (قسم اللصوص)",pct:10,inc:600,family:8000,gifts:3000}];
 // تكاليف العرس [البند, حسب الفتاة الأولى, الثانية, الثالثة]
 const WEDDING=[["صالة العرس أو الحفلة",500,1000,2000],["الضيافة والطعام",400,800,2000],["فستان عرس وتجهيزات العروس",500,750,1000],["تصوير وسيارة",100,400,700]];
 // تخزين بسيط في المتصفح (يتجاهل الأخطاء إن كان التخزين محجوباً)
@@ -13,7 +13,7 @@ const lget=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){retur
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // القيم المعدلة في صفحة التكاليف تحفظ في متصفحك
 const weddingValues=l=>{const s=lget("wed2");return WEDDING.map((w,i)=>s[l+"-"+i]??w[1+l]);};
-const FURN_LEVELS=["مستعمل أساسي","متوسط أساسي (جديد)","متوسط كامل","مرتفع كامل"];
+const FURN_LEVELS=["مستعمل أساسي (قسم الحياة الواقعية)","متوسط أساسي جديد (قسم الميسورين)","متوسط كامل (قسم المرفّهين)","مرتفع كامل (قسم الأثرياء)"];
 // [القسم, القطعة, مستعمل, أساسي, كامل, مرتفع] والصفر يعني: غير مشمولة
 const FURN=[
 ["غرفة النوم","غرفة نوم",400,800,1200,2000],
@@ -30,11 +30,17 @@ const MONTHLY=[["أكل وشرب (المصروف اليومي)",7,30],["نقلي
 
 // ===== الطلاق: حساب مشترك بين الحاسبة وصفحة الطلاق =====
 // آخر اختيارات الحاسبة تحفظ في المتصفح (mstate)، وخيارات صفحة الطلاق (mdiv)
-const divState=()=>({girl:0,paid:1,sep:0,grams:25,gprice:107.5,...lget("mstate")});
+const divState=()=>({girl:2,paid:1,sep:1,grams:100,gprice:107.5,...lget("mstate")});
 const divOpts=()=>({fees:300,idda:100,...lget("mdiv")});
 const divorceCalc=(s,o)=>{
   const gi=GIRL[s.girl]?s.girl:0,g=GIRL[gi],muq=g.mahr,muakh=g.mahr;
   const gold=s.sep?(+s.grams||0)*(+s.gprice||0):0,wed=weddingValues(gi).reduce((a,b)=>a+b,0);
-  const idda=o.idda*3,unpaid=s.paid?0:muq,pay=muakh+unpaid+idda+o.fees,paidMuq=s.paid?muq:0,lost=paidMuq+gold+wed;
-  return {s,o,g,muq,muakh,gold,wed,idda,unpaid,paidMuq,pay,lost,total:pay+lost};
+  const idda=o.idda*3,unpaid=s.paid?0:muq,pay=muakh+unpaid+idda+o.fees,paidMuq=s.paid?muq:0,lost=gold+wed,kback=paidMuq+gold,ktotal=o.fees+wed;
+  return {s,o,g,muq,muakh,gold,wed,idda,unpaid,paidMuq,pay,lost,kback,ktotal,total:pay+lost};
 };
+
+// ===== نسب تقريبية للدخل والمصروف: [الحد الأعلى, الوصف, نسبة الشباب %, الندرة] =====
+const INCOME=[[100,"100$ أو أقل (فقير)",10,"حالة موجودة"],[175,"قرابة 150$ (حال أكثر الناس)",30,"شريحة شائعة"],[300,"قرابة 200$",30,"شريحة واسعة من الناس"],[700,"قرابة 400$",15,"شريحة صغيرة من الناس"],[1500,"قرابة 1000$",10,"شريحة نادرة وفئة اللصوص"],[1e12,"2000$ أو أكثر",5,"شريحة نادرة"]];
+const incInfo=v=>INCOME.find(r=>v<=r[0]);
+const EXPENSE=[[29.99,"أقل من 30$ (تعيش بأعجوبة)"],[70,"وضع التقشف"],[150,"وضع صرف اقتصادي"],[200,"صرف مرتفع"],[399.99,"ماذا تشتري؟"],[1e12,"400$ وما فوق (وضع التبذير)"]];
+const expInfo=v=>EXPENSE.find(r=>v<=r[0]);
