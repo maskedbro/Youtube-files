@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <title>تكاليف الطلاق</title>
 </head>
 <body>
 <div class="frame">
 <header><h1>الخسائر والتكاليف في حالة الطلاق</h1><div class="nav"><a href="index.html">العودة إلى الحاسبة</a></div></header>
 <main>
-<p>إذا انتهى الزواج بالطلاق فهناك <b>تكاليف جديدة</b> تُدفع عند الطلاق (المؤخر والمقدم غير المقبوض ونفقة العدة والإجراءات القانونية)، إضافة إلى <b>خسائر</b> سبق دفعها ولا تعود (الذهب والعرس).</p>
+<p>إذا انتهى الزواج بالطلاق فهناك <b>تكاليف جديدة</b> تُدفع عند الطلاق (المؤخر والمقدم غير المقبوض ونفقة العدة والإجراءات القانونية)، إضافة إلى <b>خسائر</b> سبق دفعها ولا تعود (الذهب والبيت والسيارة والعرس).</p>
 <div class="hint"><b>تنبيه:</b> الطلاق يدمّر حياة الرجل والمرأة عاطفياً ومادياً، فلا يُلجأ إليه إلا عند الضرورة.</div>
 <h2>حالتك</h2>
 <p id="scn"></p>
@@ -31,7 +31,7 @@
 <p class="note">تقدير مبسط لطلاق يوقعه الزوج. يختلف الحكم في المخالعة والتفريق، وقد تضاف نفقة أولاد وحضانة وغيرها. استشر محامياً.</p>
 </main>
 </div>
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-US"),num=id=>Math.max(0,+$(id).value||0);
 const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`;
@@ -51,12 +51,14 @@ function draw(){
     +row(["مجموع ما تدفعه",fmt(d.pay),""],"sum");
   $("lt").innerHTML=row(["البند","المبلغ ($)","التوضيح"],"","th")
     +row(["الذهب المنفصل",fmt(d.gold),s.sep?"ذهب منفصل عن المهر":"ضمن المهر، فلا يُحسب هنا"])
+    +row(["بيت ملك وسيارة",fmt(d.hc),d.hc?"هدية للعروس ولا تعود":"غير مطلوبة"])
     +row(["العرس وفستان العروس والضيافة",fmt(d.wed),'أُنفق ولا يعود · <a href="wedding.html">التفاصيل</a>'])
     +row(["مجموع الخسائر",fmt(d.lost),""],"sum");
   $("kt").innerHTML=row(["البند","المبلغ ($)","التوضيح"],"","th")
     +row(["محامٍ ومحكمة",fmt(d.o.fees),"رسوم وأتعاب تقديرية"])
     +row(["العرس وفستان العروس والضيافة",fmt(d.wed),"أُنفق ولا يعود"])
     +row(["الذهب المنفصل",fmt(d.gold),s.sep?"لا يُسترد إلا بالاتفاق":"ضمن المهر، فلا يُحسب هنا"])
+    +row(["بيت ملك وسيارة",fmt(d.hc),d.hc?"لا يُسترد إلا بالاتفاق":"غير مطلوبة"])
     +row(["مجموع الخسائر والتكاليف",fmt(d.ktotal),""],"sum");
   $("kn").textContent=`يعود إليك المقدم المقبوض فقط (${fmt(d.kback)}$) فلا يُحسب خسارة، ويسقط المؤخر ونفقة العدة وغير المقبوض.`;
   $("tot").textContent=fmt(d.total)+" $";

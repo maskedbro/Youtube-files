@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <title>تكاليف الزواج</title>
 </head>
 <body>
@@ -21,7 +21,7 @@
 <p class="note">المسكن والعفش في <a href="house.html">صفحة منزل الزوجية</a>.</p>
 </main>
 </div>
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US");
 const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`;
@@ -30,13 +30,15 @@ $("mh").innerHTML=row(["حسب متطلبات الفتاة المادية",...na
   +row(["المقدم ($)",...GIRL.map(g=>fmt(g.mahr))])
   +row(["المؤخر ($)",...GIRL.map(g=>fmt(g.mahr))])
   +row(["الذهب",...GIRL.map(g=>g.sep?(g.req?"ليس جزءاً من المهر، ومطلوب":"ليس جزءاً من المهر"):"جزء من المهر")])
-  +row(["المقدم",...GIRL.map(g=>g.paid?"مقبوض":"حسب الاتفاق")]);
+  +row(["المقدم",...GIRL.map(g=>g.paid?"مقبوض":"حسب الاتفاق")])
+  +row(["بيت ملك ($)",...GIRL.map(g=>g.house?fmt(g.house):"—")])
+  +row(["سيارة ($)",...GIRL.map(g=>g.car?fmt(g.car):"—")]);
 function draw(){
-  const v=[0,1,2].map(weddingValues);
+  const v=GIRL.map((_,i)=>i).map(weddingValues);
   $("wt").innerHTML=row(["البند ($)",...names],"","th")+WEDDING.map((w,i)=>row([w[0],...v.map((c,l)=>`<input type="number" min="0" data-k="${l}-${i}" value="${c[i]}" aria-label="${w[0]} ${names[l]}">`)])).join("")+row(["المجموع",...v.map((c,l)=>`<span id="s${l}"></span>`)],"sum");
   sums();
 }
-const sums=()=>[0,1,2].forEach(l=>$("s"+l).textContent=fmt(weddingValues(l).reduce((a,b)=>a+b,0)));
+const sums=()=>GIRL.map((_,i)=>i).forEach(l=>$("s"+l).textContent=fmt(weddingValues(l).reduce((a,b)=>a+b,0)));
 $("wt").addEventListener("input",e=>{const s=lget("wed2");s[e.target.dataset.k]=Math.max(0,+e.target.value||0);lset("wed2",s);sums();});
 $("reset").onclick=()=>{try{localStorage.removeItem("wed2")}catch(x){}draw();};
 draw();

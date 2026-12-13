@@ -3,11 +3,12 @@ const AREAS={"دمشق - راقية":600,"دمشق - متوسطة":300,"دمشق
 // متطلبات الفتاة المادية. mahr: المقدم (والمؤخر مثله). sep: 1 إذا كان الذهب ليس جزءاً من المهر. req: الذهب مطلوب. paid: 1 إذا كان المقدم مقبوضاً.
 const GIRL=[
 {n:"شريكة حياة وتاج الرأس",pct:20,mahr:2000,sep:0},
-{n:"مرتفع",pct:50,mahr:4000,sep:1},
-{n:"لص أو فاسد أو سنين حياتي أو مصاري البابا",pct:30,mahr:7000,sep:1,req:1,paid:1}];
+{n:"مرتفع",pct:30,mahr:4000,sep:1},
+{n:"لص أو فاسد أو سنين حياتي أو مصاري البابا",pct:30,mahr:7000,sep:1,req:1,paid:1},
+{n:"العروس المريخية (بيت ملك وسيارة)",pct:20,mahr:7000,sep:1,req:1,paid:1,house:40000,car:10000}];
 const GUY=[{n:"كادح شريف",pct:50,inc:150,family:1500,gifts:500},{n:"متوسط",pct:30,inc:300,family:3000,gifts:1000},{n:"لص أو منعم (قسم اللصوص)",pct:20,inc:700,family:8000,gifts:3000}];
 // تكاليف العرس [البند, حسب الفتاة الأولى, الثانية, الثالثة]
-const WEDDING=[["صالة العرس أو الحفلة",500,1000,2000],["الضيافة والطعام",400,800,2000],["فستان عرس وتجهيزات العروس",500,750,1000],["تصوير وسيارة",100,400,700]];
+const WEDDING=[["صالة العرس أو الحفلة",500,1000,2000,3000],["الضيافة والطعام",400,800,2000,3000],["فستان عرس وتجهيزات العروس",500,750,1000,2000],["تصوير وسيارة",100,400,700,1000]];
 // تخزين بسيط في المتصفح (يتجاهل الأخطاء إن كان التخزين محجوباً)
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -35,8 +36,8 @@ const divOpts=()=>({fees:300,idda:100,...lget("mdiv")});
 const divorceCalc=(s,o)=>{
   const gi=GIRL[s.girl]?s.girl:0,g=GIRL[gi],muq=g.mahr,muakh=g.mahr;
   const gold=s.sep?(+s.grams||0)*(+s.gprice||0):0,wed=weddingValues(gi).reduce((a,b)=>a+b,0);
-  const idda=o.idda*3,unpaid=s.paid?0:muq,pay=muakh+unpaid+idda+o.fees,paidMuq=s.paid?muq:0,lost=gold+wed,kback=paidMuq,ktotal=o.fees+wed+gold;
-  return {s,o,g,muq,muakh,gold,wed,idda,unpaid,paidMuq,pay,lost,kback,ktotal,total:pay+lost};
+  const idda=o.idda*3,unpaid=s.paid?0:muq,pay=muakh+unpaid+idda+o.fees,paidMuq=s.paid?muq:0,hc=(g.house||0)+(g.car||0),lost=gold+wed+hc,kback=paidMuq,ktotal=o.fees+wed+gold+hc;
+  return {s,o,g,muq,muakh,gold,wed,idda,unpaid,paidMuq,pay,lost,hc,kback,ktotal,total:pay+lost};
 };
 
 // ===== نسب تقريبية للدخل والمصروف: [الحد الأعلى, الوصف, نسبة الفئة %, النسبة التراكمية %, نطاق الفئة] لشباب بين 20 و28 سنة =====
