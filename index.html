@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <title>حاسبة تكاليف الزواج</title>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <header>
   <h1>حاسبة تكاليف الزواج في سوريا</h1>
   <div class="dates"><span>تاريخ النشر: <b id="pub">…</b></span><span>آخر تعديل: <b id="mod">…</b></span></div>
-  <div class="nav"><a href="wedding.html">تكاليف الزواج</a><a href="house.html">منزل الزوجية والعفش</a><a href="#monthly">المصاريف الشهرية</a><a href="#divorce">تكاليف الطلاق</a></div>
+  <div class="nav"><a href="wedding.html">تكاليف الزواج</a><a href="house.html">منزل الزوجية والعفش</a><a href="#monthly">المصاريف الشهرية</a><a href="divorce.html">تكاليف الطلاق</a></div>
 </header>
 <main>
 <h2>بيانات الزواج</h2>
@@ -20,12 +20,13 @@
   <div><label for="area">منطقة سكن الزوجين</label><select id="area"></select></div>
   <div><label for="rent">إيجار المنزل الشهري ($)</label><input id="rent" type="number" min="0"></div>
   <div><label for="guy">مستوى الشاب المادي</label><select id="guy"></select></div>
-  <div><label for="girl">مستوى الفتاة المادي</label><select id="girl"></select></div>
+  <div><label for="girl">متطلبات الفتاة المادية</label><select id="girl"></select></div>
   <div><label for="furn">مستوى الأثاث</label><select id="furn"></select></div>
   <div><label for="paid">حالة المقدم</label><select id="paid"><option value="1">مقبوض (يُدفع الآن)</option><option value="0">غير مقبوض (دين مؤجل)</option></select></div>
   <div><label for="gmode">الذهب</label><select id="gmode"><option value="0">جزء من المهر</option><option value="1">منفصل عن المهر</option></select></div>
   <div id="gbox"><label for="grams">غرامات الذهب المنفصل (عيار 21)</label><input id="grams" type="number" min="0" value="25"><label for="gprice">سعر الغرام ($)</label><input id="gprice" type="number" min="0" value="107.5"></div>
 </div>
+<div class="hint"><b>ملاحظة:</b> المهر حق للمرأة، ولكنه يجب أن يكون هدية يقررها العريس، وليس شرطاً يُطلب منه طلباً. وقيمة المهر لا تحدد قيمة الفتاة في المجتمع ولا في عيون زوجها، ولا يجوز استخدامه تجارةً ولا وسيلة ضغط وإخضاع.</div>
 <div class="big" aria-live="polite"><div>تكلفة الزواج الكلية<strong id="total"></strong></div><div>المدة اللازمة<strong id="years"></strong><span id="save"></span></div><div>العمر المتوقع للزواج<strong id="age"></strong><span>بافتراض البدء من عمر 23</span></div></div>
 <p class="note center">متوسط عمر زواج الشباب حالياً بين 28 و32 سنة تقريباً.</p>
 
@@ -49,27 +50,27 @@
 <p id="surplus"></p>
 
 <h2 id="divorce">الخسائر والتكاليف في حالة الطلاق</h2>
-<div class="ctl">
-  <div><label for="fees">محامٍ ومحكمة ($)</label><input id="fees" type="number" min="0" value="300"></div>
-  <div><label for="idda">نفقة العدة شهرياً ($)</label><input id="idda" type="number" min="0" value="100"></div>
-</div>
+<p>عند الطلاق تُضاف تكاليف جديدة (المؤخر ونفقة العدة والمحامي والمحكمة) فوق خسائر سبق دفعها ولا تعود (المقدم والذهب والعرس). هذا ملخص بحسب اختياراتك أعلاه.</p>
 <div class="scroll"><table id="dt"></table></div>
-<p class="note">تقدير مبسط لطلاق يوقعه الزوج. يختلف الحكم في المخالعة والتفريق، وقد تضاف نفقة أولاد وحضانة. استشر محامياً.</p>
+<p class="center"><a class="btn" href="divorce.html">تفاصيل الطلاق</a></p>
+<p class="note">تقدير مبسط، وتفاصيله وشرح كل بند في صفحة الطلاق. استشر محامياً.</p>
 
 <h2>التقديرات التفصيلية لاختيارك</h2>
 <p id="chosen"></p>
 <div class="scroll"><table id="det"></table></div>
 <h3>ماذا لو غيرت مستوى الأثاث فقط؟</h3>
 <div class="scroll"><table id="cmp"></table></div>
-<p class="note">المقدم حسب مستوى الفتاة: 2,000 و 4,000 و 7,000 دولار، والمؤخر مثله. الإيجار والعرس والعفش تقديرات وليست إحصاءً رسمياً.</p>
+<p class="note">المقدم حسب متطلبات الفتاة: 2,000 و 4,000 و 7,000 دولار، والمؤخر مثله. الإيجار والعرس والعفش تقديرات وليست إحصاءً رسمياً.</p>
 <p class="center"><a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a></p>
 </main>
 </div>
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id),num=id=>Math.max(0,+$(id).value||0),fmt=n=>Math.round(n).toLocaleString("en-US");
 for(const a in AREAS)$("area").add(new Option(a,a,false,a==="دمشق - شعبية"));
-GIRL.forEach((g,i)=>$("girl").add(new Option(g.n,i)));
+GIRL.forEach((g,i)=>$("girl").add(new Option(`${g.n} (مقدم ${g.mahr.toLocaleString("en-US")}$، الذهب ${g.sep?(g.req?"ليس جزءاً من المهر ومطلوب":"ليس جزءاً من المهر"):"جزء من المهر"}${g.paid?"، المقدم مقبوض":""})`,i)));
+const applyGirl=()=>{const g=GIRL[$("girl").value];$("gmode").value=g.sep;if(g.paid!==undefined)$("paid").value=g.paid;};
+applyGirl();$("girl").addEventListener("input",()=>{applyGirl();calc();});
 GUY.forEach((g,i)=>$("guy").add(new Option(g.n,i)));
 const fillGuy=()=>{const u=GUY[$("guy").value];$("inc").value=u.inc;$("have").value=u.family;$("gifts").value=u.gifts;};
 fillGuy();$("guy").addEventListener("input",()=>{fillGuy();calc();});
@@ -80,11 +81,11 @@ const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`)
 $("mt").innerHTML=row(["البند","القيمة ($)"],"","th")+MONTHLY.map((m,i)=>row([m[0],`<input id="m${i}" type="number" min="0" value="${m[1]}" aria-label="${m[0]}">`+(m[2]>1?` × ${m[2]}`:"")])).join("")+row(["الإيجار (من الأعلى)",'<span id="mrent"></span>'])+row(["المجموع الشهري",'<span id="mtot"></span>'],"sum");
 const COL=["#c9a227","#d98c3f","#b5523b","#7a3e65","#0b3d5c","#4f8a6d","#3f8fb0","#8d7bb0"];
 function calc(){
-  const g=GIRL[$("girl").value],f=+$("furn").value,paid=+$("paid").value,sep=+$("gmode").value;
+  const gi=+$("girl").value,g=GIRL[gi],f=+$("furn").value,paid=+$("paid").value,sep=+$("gmode").value;
   const rent=num("rent"),muq=g.mahr,muakh=g.mahr,gold=sep?num("grams")*num("gprice"):0;
   $("gbox").style.display=sep?"":"none";
   const wv=weddingValues(+$("girl").value),wed=wv.reduce((a,b)=>a+b,0),clothes=wv[2];
-  const items=[["المهر المقدم",paid?muq:0],["ذهب منفصل",gold],["العرس والضيافة",wed-clothes],["الملبوس",clothes],["العفش",furnTotal(f)],["إيجار سنة",rent*12],["سمسرة وتأمين",rent*2]];
+  const items=[["المهر المقدم",paid?muq:0],["ذهب منفصل",gold],["العرس والضيافة",wed-clothes],["فستان وتجهيزات العروس",clothes],["العفش",furnTotal(f)],["إيجار سنة",rent*12],["سمسرة وتأمين",rent*2]];
   items.push(["احتياطي 10%",items.reduce((a,x)=>a+x[1],0)*0.1]);
   const C=items.reduce((a,x)=>a+x[1],0),have=num("have")+num("gifts"),inc=+$("inc").value,save=inc-num("exp"),need=Math.max(0,C-have);
   const y=need===0?0:save>0?need/save/12:null;
@@ -115,11 +116,11 @@ function calc(){
   $("mrent").textContent=fmt(rent);$("mtot").textContent=fmt(month)+" $";
   $("surplus").className=rest<0?"bad":"";
   $("surplus").textContent=rest<0?`بدخل ${fmt(inc)}$ لديك عجز شهري ${fmt(-rest)}$ بعد الزواج.`:`بدخل ${fmt(inc)}$ يبقى لك ${fmt(rest)}$ شهرياً بعد الزواج.`;
-  const debt=muakh+(paid?0:muq),idda=num("idda")*3,pay=debt+idda+num("fees");
-  const lost=(paid?muq:0)+gold+wed;
-  $("dt").innerHTML=row(["البند","المبلغ ($)"],"","th")+row(["المؤخر",fmt(muakh)])+row(["المقدم غير المقبوض",fmt(paid?0:muq)])+row(["نفقة العدة (3 أشهر)",fmt(idda)])+row(["محامٍ ومحكمة",fmt(num("fees"))])+row(["تدفعه عند الطلاق",fmt(pay)],"sum")+row(["المقدم الذي دفعته",fmt(paid?muq:0)])+row(["الذهب المنفصل",fmt(gold)])+row(["العرس والملبوس والضيافة",fmt(wed)])+row(["خسائر سبق دفعها",fmt(lost)],"sum")+row(["مجموع الخسائر والتكاليف",fmt(pay+lost)],"sum");
-  $("chosen").textContent=`المنطقة: ${$("area").value}، مستوى الفتاة: ${g.n}، الأثاث: ${FURN_LEVELS[f]}`;
-  $("det").innerHTML=row(["البند","التقدير ($)","التوضيح"],"","th")+[["المهر المقدم",muq,paid?"مقبوض":"غير مقبوض"],["المهر المؤخر",muakh,"لا يدخل في تكلفة الزواج"],["الذهب المنفصل",gold,sep?`${num("grams")} غرام`:"ضمن المهر"],["العرس والضيافة",wed-clothes,'<a href="wedding.html">التفاصيل</a>'],["الملبوس",clothes,"مستقل عن العرس"],["العفش",furnTotal(f),'<a href="house.html">التفاصيل</a>'],["إيجار سنة",rent*12,`${fmt(rent)} شهرياً`],["السمسرة",rent,"أجرة شهر، تدفع مرة واحدة"],["تأمين المنزل",rent,"أجرة شهر، يسترد عادة"]].map(r=>row([r[0],fmt(r[1]),r[2]])).join("");
+  const st={girl:gi,paid,sep,grams:num("grams"),gprice:num("gprice")};lset("mstate",st);
+  const dv=divorceCalc(st,divOpts());
+  $("dt").innerHTML=row(["البند","المبلغ ($)"],"","th")+row(["تدفعه عند الطلاق (المؤخر والنفقة والمحامي)",fmt(dv.pay)])+row(["خسائر سبق دفعها (المقدم والذهب والعرس)",fmt(dv.lost)])+row(["مجموع الخسائر والتكاليف",fmt(dv.total)],"sum");
+  $("chosen").textContent=`المنطقة: ${$("area").value}، متطلبات الفتاة: ${g.n}، الأثاث: ${FURN_LEVELS[f]}`;
+  $("det").innerHTML=row(["البند","التقدير ($)","التوضيح"],"","th")+[["المهر المقدم",muq,paid?"مقبوض":"غير مقبوض"],["المهر المؤخر",muakh,"لا يدخل في تكلفة الزواج"],["الذهب المنفصل",gold,sep?`${num("grams")} غرام`:"ضمن المهر"],["العرس والضيافة",wed-clothes,'<a href="wedding.html">التفاصيل</a>'],["فستان وتجهيزات العروس",clothes,"مستقل عن العرس"],["العفش",furnTotal(f),'<a href="house.html">التفاصيل</a>'],["إيجار سنة",rent*12,`${fmt(rent)} شهرياً`],["السمسرة",rent,"أجرة شهر، تدفع مرة واحدة"],["تأمين المنزل",rent,"أجرة شهر، يسترد عادة"]].map(r=>row([r[0],fmt(r[1]),r[2]])).join("");
   const base=C-furnTotal(f)*1.1;
   $("cmp").innerHTML=row(["مستوى الأثاث","تكلفة الزواج ($)","الفرق عن اختيارك ($)"],"","th")+FURN_LEVELS.map((n,i)=>{const t=base+furnTotal(i)*1.1,diff=t-C;return row([n,fmt(t),i===f?"اختيارك":(diff>0?"أكثر بـ ":"أقل بـ ")+fmt(Math.abs(diff))],i===f?"on":"");}).join("");
 }

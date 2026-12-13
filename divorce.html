@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<title>تكاليف الطلاق</title>
+</head>
+<body>
+<div class="frame">
+<header><h1>الخسائر والتكاليف في حالة الطلاق</h1><div class="nav"><a href="index.html">العودة إلى الحاسبة</a></div></header>
+<main>
+<p>إذا انتهى الزواج بالطلاق فهناك <b>تكاليف جديدة</b> تُدفع عند الطلاق (المؤخر ونفقة العدة والإجراءات القانونية)، إضافة إلى <b>خسائر</b> سبق دفعها ولا تعود (المقدم والذهب والعرس).</p>
+<h2>حالتك</h2>
+<p id="scn"></p>
+<div class="ctl">
+  <div><label for="fees">محامٍ ومحكمة ($)</label><input id="fees" type="number" min="0"></div>
+  <div><label for="idda">نفقة العدة شهرياً ($)</label><input id="idda" type="number" min="0"></div>
+</div>
+<h2>تكاليف تدفعها عند الطلاق</h2>
+<div class="scroll"><table id="pt"></table></div>
+<h2>خسائر سبق دفعها</h2>
+<div class="scroll"><table id="lt"></table></div>
+<div class="big" aria-live="polite"><div>مجموع الخسائر والتكاليف<strong id="tot"></strong></div></div>
+<p class="note">تقدير مبسط لطلاق يوقعه الزوج. يختلف الحكم في المخالعة والتفريق، وقد تضاف نفقة أولاد وحضانة وغيرها. استشر محامياً.</p>
+</main>
+</div>
+<script src="data.js?v=4"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-US"),num=id=>Math.max(0,+$(id).value||0);
+const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`;
+const saved=(()=>{try{return !!localStorage.getItem("mstate")}catch(e){return false}})();
+$("fees").value=divOpts().fees;$("idda").value=divOpts().idda;
+function draw(){
+  const o={fees:num("fees"),idda:num("idda")};lset("mdiv",o);
+  const d=divorceCalc(divState(),o),s=d.s;
+  $("scn").innerHTML=`متطلبات الفتاة: <b>${d.g.n}</b> · المقدم: <b>${s.paid?"مقبوض":"غير مقبوض"}</b> · الذهب: <b>${s.sep?`${fmt(d.gold)}$ (${s.grams} غرام) منفصل عن المهر`:"جزء من المهر"}</b>`
+    +(saved?"":' <span class="note">(قيم افتراضية، اختر حالتك من <a href="index.html">الحاسبة</a>)</span>')
+    +' <span class="note">· لتغيير ذلك عدّل اختياراتك في <a href="index.html">الحاسبة</a>.</span>';
+  $("pt").innerHTML=row(["البند","المبلغ ($)","التوضيح"],"","th")
+    +row(["المؤخر",fmt(d.muakh),"دين على الزوج يستحق عند الطلاق"])
+    +row(["المقدم غير المقبوض",fmt(d.unpaid),s.paid?"مقبوض، فلا شيء مستحق":"إن لم يُسلَّم، يبقى ديناً عليك"])
+    +row(["نفقة العدة (3 أشهر)",fmt(d.idda),`${fmt(d.o.idda)}$ شهرياً × 3`])
+    +row(["محامٍ ومحكمة",fmt(d.o.fees),"رسوم وأتعاب تقديرية"])
+    +row(["مجموع ما تدفعه",fmt(d.pay),""],"sum");
+  $("lt").innerHTML=row(["البند","المبلغ ($)","التوضيح"],"","th")
+    +row(["المقدم الذي دفعته",fmt(d.paidMuq),"سبق دفعه ولا يُسترد عادة"])
+    +row(["الذهب المنفصل",fmt(d.gold),s.sep?"ذهب منفصل عن المهر":"ضمن المهر، فلا يُحسب هنا"])
+    +row(["العرس وفستان العروس والضيافة",fmt(d.wed),'أُنفق ولا يعود · <a href="wedding.html">التفاصيل</a>'])
+    +row(["مجموع الخسائر",fmt(d.lost),""],"sum");
+  $("tot").textContent=fmt(d.total)+" $";
+}
+document.querySelectorAll("input").forEach(e=>e.addEventListener("input",draw));
+draw();
+</script>
+</body>
+</html>

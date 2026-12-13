@@ -1,11 +1,18 @@
-// كل الأسعار بالدولار، تقديرية. عدّلها هنا فتتغير الصفحتان معاً.
+// كل الأسعار بالدولار، تقديرية. عدّلها هنا فتتغير الصفحات معاً.
 const AREAS={"دمشق - راقية":600,"دمشق - متوسطة":300,"دمشق - شعبية":150,"حلب":250,"محافظات أخرى":100};
-const GIRL=[{n:"متواضع",mahr:2000},{n:"متوسط",mahr:4000},{n:"مرتفع",mahr:7000}];
-const GUY=[{n:"متواضع",inc:150,family:1500,gifts:500},{n:"متوسط",inc:300,family:3000,gifts:1000},{n:"مرتفع",inc:600,family:8000,gifts:3000}];
-// تكاليف العرس والملبوس [البند, متواضع, متوسط, مرتفع]
-const WEDDING=[["صالة العرس أو الحفلة",300,900,2000],["الضيافة والطعام",200,600,1000],["ملبوس العروس والعريس",500,750,1000],["كوافير وتصوير وسيارة",100,250,500]];
+// متطلبات الفتاة المادية. mahr: المقدم (والمؤخر مثله). sep: 1 إذا كان الذهب ليس جزءاً من المهر. req: الذهب مطلوب. paid: 1 إذا كان المقدم مقبوضاً.
+const GIRL=[
+{n:"شريكة حياة وسند من البداية",mahr:2000,sep:0},
+{n:"متوسط",mahr:4000,sep:1},
+{n:"تطلب لصاً أو أخذ سنين حياتي",mahr:7000,sep:1,req:1,paid:1}];
+const GUY=[{n:"كادح شريف",inc:150,family:1500,gifts:500},{n:"متوسط",inc:300,family:3000,gifts:1000},{n:"لص أو منعم",inc:600,family:8000,gifts:3000}];
+// تكاليف العرس [البند, حسب الفتاة الأولى, الثانية, الثالثة]
+const WEDDING=[["صالة العرس أو الحفلة",500,1000,2000],["الضيافة والطعام",400,800,2000],["فستان عرس وتجهيزات العروس",500,750,1000],["تصوير وسيارة",100,400,700]];
+// تخزين بسيط في المتصفح (يتجاهل الأخطاء إن كان التخزين محجوباً)
+const lget=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // القيم المعدلة في صفحة التكاليف تحفظ في متصفحك
-const weddingValues=l=>{let s={};try{s=JSON.parse(localStorage.getItem("wed"))||{}}catch(e){}return WEDDING.map((w,i)=>s[l+"-"+i]??w[1+l]);};
+const weddingValues=l=>{const s=lget("wed2");return WEDDING.map((w,i)=>s[l+"-"+i]??w[1+l]);};
 const FURN_LEVELS=["مستعمل أساسي","متوسط أساسي (جديد)","متوسط كامل","مرتفع كامل"];
 // [القسم, القطعة, مستعمل, أساسي, كامل, مرتفع] والصفر يعني: غير مشمولة
 const FURN=[
@@ -20,3 +27,14 @@ const FURN=[
 const furnTotal=l=>FURN.reduce((a,r)=>a+r[2+l],0);
 // مصاريف الزوجين الشهرية [الاسم, القيمة, معامل التحويل إلى شهر] ما عدا الإيجار
 const MONTHLY=[["أكل وشرب (المصروف اليومي)",7,30],["نقليات",30,1],["فاتورة الكهرباء",25,1],["فاتورة المياه",5,1],["التدفئة والتبريد (متوسط شهري)",20,1],["مستلزمات المنزل المتكررة",25,1],["ملابس ومستلزمات إضافية",25,1]];
+
+// ===== الطلاق: حساب مشترك بين الحاسبة وصفحة الطلاق =====
+// آخر اختيارات الحاسبة تحفظ في المتصفح (mstate)، وخيارات صفحة الطلاق (mdiv)
+const divState=()=>({girl:0,paid:1,sep:0,grams:25,gprice:107.5,...lget("mstate")});
+const divOpts=()=>({fees:300,idda:100,...lget("mdiv")});
+const divorceCalc=(s,o)=>{
+  const gi=GIRL[s.girl]?s.girl:0,g=GIRL[gi],muq=g.mahr,muakh=g.mahr;
+  const gold=s.sep?(+s.grams||0)*(+s.gprice||0):0,wed=weddingValues(gi).reduce((a,b)=>a+b,0);
+  const idda=o.idda*3,unpaid=s.paid?0:muq,pay=muakh+unpaid+idda+o.fees,paidMuq=s.paid?muq:0,lost=paidMuq+gold+wed;
+  return {s,o,g,muq,muakh,gold,wed,idda,unpaid,paidMuq,pay,lost,total:pay+lost};
+};

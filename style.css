@@ -36,3 +36,4 @@ svg.line{width:100%;height:auto;direction:ltr;font-size:14px}
 .center{text-align:center}
 .lucky{font-size:1.4rem;text-align:center;background:#d9f0e0;border:2px solid var(--gold);border-radius:14px;padding:16px}
 button{font:inherit;padding:2px 18px;border-radius:99px;border:1px solid var(--gold);background:#fff;cursor:pointer}
+.hint{background:#fff1c2;border:1px solid var(--gold);border-radius:12px;padding:8px 16px;font-size:1rem;margin:18px 0}
