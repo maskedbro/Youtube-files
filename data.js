@@ -37,7 +37,7 @@ const MONTHLY=[["أكل وشرب (المصروف اليومي)",7,30],["نقلي
 
 // ===== الطلاق: حساب مشترك بين الحاسبة وصفحة الطلاق =====
 // آخر اختيارات الحاسبة تحفظ في المتصفح (mstate)، وخيارات صفحة الطلاق (mdiv)
-const divState=()=>({girl:3,paid:1,sep:1,grams:60,gprice:107.5,...lget("mstate")});
+const divState=()=>({girl:0,paid:1,sep:0,grams:60,gprice:107.5,...lget("mstate")});
 const divOpts=()=>({fees:300,idda:100,...lget("mdiv")});
 const divorceCalc=(s,o)=>{
   const gi=GIRL[s.girl]?s.girl:0,g=GIRL[gi],muq=g.mahr,muakh=g.mahr;
