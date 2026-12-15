@@ -33,14 +33,16 @@ const FURN=[
 ["الكهرباء","طاقة شمسية وبطارية",300,500,1200,3000]];
 const furnTotal=l=>FURN.reduce((a,r)=>a+r[2+l],0);
 // مصاريف الزوجين الشهرية [الاسم, القيمة, معامل التحويل إلى شهر] ما عدا الإيجار
-const MONTHLY=[["أكل وشرب (المصروف اليومي)",7,30],["نقليات",30,1],["فاتورة الكهرباء",25,1],["فاتورة المياه",5,1],["التدفئة والتبريد (متوسط شهري)",20,1],["مستلزمات المنزل المتكررة",25,1],["ملابس ومستلزمات إضافية",25,1]];
+const MONTHLY=[["أكل وشرب (المصروف اليومي)",7,30,"طعام وشراب"],["نقليات",30,1,"مواصلات"],["فاتورة الكهرباء",25,1,"فواتير"],["فاتورة المياه",5,1,"فواتير"],["إنترنت وهاتف",15,1,"فواتير"],["التدفئة والتبريد (متوسط شهري)",20,1,"فواتير"],["مستلزمات المنزل المتكررة",25,1,"مصروف دوري إضافي"],["ملابس ودواء ومستلزمات إضافية",25,1,"مصروف دوري إضافي"]];
+// تقدير قيمة بيت وسيارة يملكهما الشاب (خيار واحد: يملكهما أو لا)
+const ASSETS={house:40000,car:10000};
 
 // ===== الطلاق: حساب مشترك بين الحاسبة وصفحة الطلاق =====
 // آخر اختيارات الحاسبة تحفظ في المتصفح (mstate)، وخيارات صفحة الطلاق (mdiv)
 const divState=()=>({girl:0,paid:1,sep:0,grams:60,gprice:107.5,...lget("mstate")});
 const divOpts=()=>({fees:300,idda:100,...lget("mdiv")});
 const divorceCalc=(s,o)=>{
-  const gi=GIRL[s.girl]?s.girl:0,g=GIRL[gi],muq=g.mahr,muakh=g.mahr;
+  const gi=GIRL[s.girl]?s.girl:0,g=GIRL[gi],muq=s.mahr!==undefined?+s.mahr:g.mahr,muakh=muq;
   const gold=s.sep?(+s.grams||0)*(+s.gprice||0):0,wed=weddingValues(gi).reduce((a,b)=>a+b,0);
   const idda=o.idda*3,unpaid=s.paid?0:muq,pay=muakh+unpaid+idda+o.fees,paidMuq=s.paid?muq:0,hc=(g.house||0)+(g.car||0),lost=gold+wed+hc,kback=paidMuq,ktotal=o.fees+wed+gold+hc;
   return {s,o,g,muq,muakh,gold,wed,idda,unpaid,paidMuq,pay,lost,hc,kback,ktotal,total:pay+lost};
