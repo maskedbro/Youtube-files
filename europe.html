@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<title>حاسبة تكاليف الزواج في أوروبا</title>
+</head>
+<body>
+<div class="frame">
+<header>
+  <h1>حاسبة تكاليف الزواج في أوروبا</h1>
+  <div class="nav"><a href="index.html">العودة إلى الحاسبة (سوريا)</a><a href="#monthly">المصاريف الشهرية</a><a href="#divorce">الطلاق</a></div>
+</header>
+<main>
+<div class="top green"><b>تنبيه:</b> هذه النسخة لشاب مسلم يعيش في أوروبا ويتزوج من امرأة أوروبية، مسلمة جديدة غالباً، أو مسلمة من أصل أوروبي. الأسعار باليورو وكلها تقدير شخصي قابل للتعديل وليست إحصاءً رسمياً، وتختلف كثيراً بين بلد وآخر.</div>
+<div class="top">الفرق عن النسخة السورية: العرس صغير غالباً، ومهر المسلمة الجديدة رمزي أو متواضع عادة، وهي تعمل وتشارك في البيت، وأكبر البنود هي الإيجار والعفش والأوراق.</div>
+<div class="hint"><b>قانونياً:</b> عقد النكاح في المسجد لا يُعتدّ به مدنياً في أغلب الدول الأوروبية، فيلزم غالباً عقد مدني في البلدية. وحقوق الطلاق والنفقة وتقسيم المال تحكمها قوانين البلد، لا المهر وحده.</div>
+
+<h2>أولاً: الشاب وسكنه</h2>
+<div class="ctl">
+  <div><label for="g">مستوى الشاب المادي</label><select id="g"></select><div class="mini" id="ginfo"></div></div>
+  <div><label for="inc">الدخل الصافي الشهري: <output id="incv"></output></label><input id="inc" type="range" min="800" max="8000" step="50"></div>
+  <div><label for="exp">مصروفك الشهري الحالي: <output id="expv"></output></label><input id="exp" type="range" min="300" max="6000" step="50"></div>
+  <div><label for="sav">مدخراتك الحالية: <output id="savv"></output></label><input id="sav" type="range" min="0" max="80000" step="500"></div>
+  <div><label for="help">مساعدة أهلك: <output id="helpv"></output></label><input id="help" type="range" min="0" max="20000" step="250"></div>
+  <div><label for="gifts">هدايا الأقارب والأصدقاء: <output id="giftv"></output></label><input id="gifts" type="range" min="0" max="10000" step="100"></div>
+</div>
+<h3>منزل الزوجية</h3>
+<div class="ctl">
+  <div><label for="c">المدينة (تحدد الإيجار)</label><select id="c"></select><div class="mini" id="cinfo"></div></div>
+  <div><label for="f">مستوى الأثاث</label><select id="f"></select><div class="mini" id="finfo"></div></div>
+  <div><label for="fs">مشاركة العروس بالأثاث</label><select id="fs"></select><div class="mini">كثير من الأوروبيات يملكن بيتاً أو أثاثاً، أو يقتسمن التكلفة بالنصف.</div></div>
+</div>
+
+<h2>ثانياً: العروس والزواج</h2>
+<div class="ctl">
+  <div><label for="b">مستوى الزواج والمهر</label><select id="b"></select><div class="mini" id="binfo"></div></div>
+  <div><label for="gp">سعر غرام الذهب عيار 21 (€)</label><input id="gp" type="number" min="0" value="85"><div class="mini">قيمة افتراضية، حدّثها بالسعر الحالي.</div></div>
+  <div><label for="d">الأوراق والإجراءات</label><select id="d"></select><div class="mini" id="dinfo"></div></div>
+</div>
+<div class="hint"><b>ملاحظة:</b> المهر حق للمرأة، ولكنه هدية يقررها العريس، وليس شرطاً يُطلب منه طلباً، ولا يحدد قيمة المرأة، ولا يجوز استخدامه وسيلة ضغط.</div>
+
+<h2>ثالثاً: النتائج</h2>
+<div class="big" aria-live="polite"><div>تكلفة الزواج الكلية<strong id="total"></strong></div><div>المدة اللازمة<strong id="years"></strong><span id="save"></span></div><div>العمر المتوقع للزواج<strong id="age"></strong><span>بافتراض البدء من عمر 23</span></div></div>
+<p id="wait" class="bad center"></p>
+<div class="scroll"><table id="det"></table></div>
+<p class="note">يشمل المجموع احتياطياً 10%. التأمين يُسترد عادة لكنه يُدفع مقدماً.</p>
+
+<h2 id="monthly">رابعاً: المصاريف الشهرية بعد الزواج</h2>
+<div class="ctl">
+  <div><label for="wi">دخل الزوجة الشهري: <output id="wiv"></output></label><input id="wi" type="range" min="0" max="4000" step="50" value="1800"></div>
+  <div><label for="ws">نسبة مشاركتها في مصروف البيت: <output id="wsv"></output></label><input id="ws" type="range" min="0" max="100" step="5" value="50"></div>
+  <div><label for="kd">عدد الأطفال: <output id="kdv"></output></label><input id="kd" type="range" min="0" max="4" step="1" value="0"></div>
+  <div id="kcw"><label for="kc">مصروف الطفل شهرياً: <output id="kcv"></output></label><input id="kc" type="range" min="100" max="800" step="25" value="350"></div>
+</div>
+<details class="fold" open><summary>تعديل بنود المصروف الشهري</summary><div class="ctl" id="minp"></div></details>
+<div class="scroll"><table id="mt"></table></div>
+<p id="surplus"></p>
+<p class="note">لا يُحسب هنا مخصص الأطفال من الدولة، فهو يختلف بين البلدان وقد يخفف التكلفة.</p>
+
+<h2 id="divorce">خامساً: الطلاق</h2>
+<div class="hint"><b>تنبيه:</b> الطلاق يدمّر حياة الرجل والمرأة عاطفياً ومادياً. ولكنه حقيقة تواجه البعض، وهذا القسم يأخذ تكاليفه بعين الاعتبار.</div>
+<div class="scroll"><table id="dv"></table></div>
+<p class="note">تقدير مبسط. في أوروبا قد تُضاف نفقة وحضانة وتقسيم لممتلكات وفق قانون بلدك، وقد لا يُلزم القضاء المدني بالمؤخر ما لم يُكتب في عقد مدني. استشر محامياً.</p>
+<p class="center"><a class="btn" href="index.html">العودة إلى الحاسبة</a></p>
+</main>
+</div>
+<div class="sbar" id="sbar"><div>التكلفة<b id="sb1"></b></div><div>المدة<b id="sb2"></b></div><div>العمر<b id="sb3"></b></div></div>
+<script src="data-eu.js?v=1"></script>
+<script>
+const $=id=>document.getElementById(id),num=id=>Math.max(0,+$(id).value||0),E=n=>Math.round(n).toLocaleString("en-US")+" €";
+const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`;
+const fill=(id,a)=>a.forEach((x,i)=>$(id).add(new Option(x[0],i)));
+fill("g",GUY_EU);fill("b",BRIDE_EU);fill("d",DOCS_EU);fill("c",CITY_EU);fill("f",FURN_EU);fill("fs",FSHARE_EU);
+$("g").value=1;$("c").value=1;$("f").value=1;
+$("minp").innerHTML=MONTHLY_EU.map((m,i)=>`<div><label for="m${i}">${m[0]}: <output id="mo${i}"></output></label><input id="m${i}" type="range" min="0" max="${m[2]}" step="10" value="${m[1]}"></div>`).join("");
+const load=()=>{const u=GUY_EU[$("g").value];$("inc").value=u[1];$("exp").value=u[2];$("sav").value=u[3];$("help").value=u[4];$("gifts").value=u[5];};
+load();$("g").addEventListener("input",()=>{load();calc();});
+function calc(){
+  const u=GUY_EU[$("g").value],b=BRIDE_EU[$("b").value],rent=CITY_EU[$("c").value][1],fu=FURN_EU[$("f").value][1],fs=FSHARE_EU[$("fs").value][1],dc=DOCS_EU[$("d").value],gold=b[2]*num("gp"),fur=fu*(1-fs);
+  const items=[["المهر المقدم",b[1],"يُدفع للعروس الآن"],["الذهب",gold,b[2]?b[2]+" غرام":"لا ذهب"],["العرس والضيافة",b[3],"حسب المستوى"],["فستان وخواتم",b[4],""],["تصوير",b[5],""],["الأوراق والإجراءات",dc[1],dc[2]],["العفش (حصتك)",fur,fs?"تتحمل العروس "+E(fu*fs):"كامل على الشاب"],["تأمين المنزل",rent*2,"شهران، يُسترد عادة"],["عمولة الوساطة",rent,"شهر واحد، وقد لا تلزم"]];
+  items.push(["احتياطي 10%",items.reduce((a,x)=>a+x[1],0)*.1,""]);
+  const C=items.reduce((a,x)=>a+x[1],0),have=num("help")+num("gifts")+num("sav"),need=Math.max(0,C-have),save=num("inc")-num("exp"),y=need===0?0:save>0?need/save/12:null;
+  ["inc","exp","sav","help"].forEach(k=>$(k+"v").textContent=E(num(k)));$("giftv").textContent=E(num("gifts"));
+  $("ginfo").textContent=u[6];$("binfo").textContent=b[6];$("dinfo").textContent=dc[2];$("cinfo").textContent="إيجار تقديري: "+E(rent)+" شهرياً";$("finfo").textContent=FURN_EU[$("f").value][0]+": "+E(fu);
+  $("total").textContent=E(C);
+  $("years").textContent=y===null?"لا يوجد ادخار":y===0?"جاهز الآن":y<1?Math.ceil(y*12)+" شهر":y.toFixed(1)+" سنة";
+  $("save").textContent=save>0?"بادخار "+E(save)+" شهرياً":"مصروفك يساوي دخلك أو يزيد";
+  $("age").textContent=y===null?"—":Math.round((23+y)*2)/2+" سنة";
+  $("wait").textContent=(y===null||y>10)?"ملاحظة: مدة الانتظار تتجاوز 10 سنوات، فراجع مستوى الزواج أو الإيجار أو العفش.":"";
+  $("sb1").textContent=$("total").textContent;$("sb2").textContent=$("years").textContent;$("sb3").textContent=$("age").textContent;
+  $("det").innerHTML=row(["البند","التقدير","التوضيح"],"","th")+items.map(x=>row([x[0],E(x[1]),x[2]])).join("")+row(["مجموع تكلفة الزواج",E(C),""],"sum")+row(["تغطيه المدخرات والمساعدة والهدايا",E(Math.min(C,have)),""])+row(["المطلوب ادخاره",E(need),""],"sum");
+  const wi=num("wi"),wsE=wi*num("ws")/100,hinc=num("inc")+wsE,kd=num("kd"),kc=num("kc");
+  $("wiv").textContent=E(wi);$("wsv").textContent=num("ws")+"% (= "+E(wsE)+")";$("kdv").textContent=kd||"بلا أطفال";$("kcv").textContent=E(kc);$("kcw").style.display=kd?"":"none";
+  MONTHLY_EU.forEach((m,i)=>$("mo"+i).textContent=E(num("m"+i)));
+  const mr=[["إيجار",rent],...MONTHLY_EU.map((m,i)=>[m[0],num("m"+i)]),["الأطفال",kd*kc]],month=mr.reduce((a,x)=>a+x[1],0),rest=hinc-month,pc=v=>Math.round(v/hinc*100)+"%";
+  $("mt").innerHTML=row(["البند","شهرياً","% من دخل الأسرة"],"","th")+mr.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>row([x[0],E(x[1]),pc(x[1])])).join("")+row(["المجموع الشهري",E(month),pc(month)],"sum");
+  $("surplus").className=rest<0?"bad":"";
+  $("surplus").textContent=(rest<0?`بدخل أسرة ${E(hinc)} لديك عجز شهري ${E(-rest)} بعد الزواج.`:`بدخل أسرة ${E(hinc)} يبقى لك ${E(rest)} شهرياً بعد الزواج.`)+(wsE?` (دخلك ${E(num("inc"))} + مشاركة الزوجة ${E(wsE)})`:"");
+  const fees=DIVORCE_EU.fees,pay=b[1]+fees,lost=gold+b[3]+b[4]+b[5]+dc[1];
+  $("dv").innerHTML=row(["البند","المبلغ","التوضيح"],"","th")+row(["المؤخر",E(b[1]),"مثل المقدم، ويستحق عند الطلاق"])+row(["محامٍ ومحكمة",E(fees),"تقدير لطلاق مدني"])+row(["مجموع ما تدفعه",E(pay),""],"sum")+row(["خسائر سبق دفعها (ذهب وعرس وفستان وتصوير وأوراق)",E(lost),"أُنفقت ولا تعود"])+row(["مجموع الخسائر والتكاليف",E(pay+lost),""],"sum");
+}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+calc();
+new IntersectionObserver(([e])=>$("sbar").classList.toggle("show",!e.isIntersecting)).observe(document.querySelector(".big"));
+</script>
+</body>
+</html>
