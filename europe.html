@@ -6,6 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14">
 <title>حاسبة تكاليف الزواج في أوروبا</title>
+<style>.hb{margin:10px 0}.hl{font-size:15px}.hbar{background:#e9eff4;border-radius:6px;height:16px;overflow:hidden}.hbar i{display:block;height:100%;border-radius:6px}</style>
 </head>
 <body>
 <div class="frame">
@@ -50,10 +51,10 @@
 <div class="scroll"><table id="det"></table></div>
 <p class="note">يشمل المجموع احتياطياً 10%.</p>
 <h3>الادخار حتى بلوغ الهدف</h3>
-<svg class="line" id="line" role="img" aria-label="تطور المبلغ المدخر"></svg><p class="note" id="lnote"></p>
+<svg class="line" id="line" style="direction:ltr" role="img" aria-label="تطور المبلغ المدخر"></svg><p class="note" id="lnote"></p>
 <h3>مقارنة مستويات الزواج</h3>
 <p class="note">تكلفة الزواج لكل مستوى مع بقاء باقي اختياراتك (الأزرق هو اختيارك).</p>
-<svg class="line" id="cmp" role="img" aria-label="مقارنة مستويات الزواج"></svg>
+<div id="cmp"></div>
 <h3>تكاليف السكن التي تتحملها في كل الأحوال</h3>
 <p class="note">هذه ليست من تكلفة الزواج، فالشاب يدفعها عند استئجار أي منزل.</p>
 <div class="scroll"><table id="hs"></table></div>
@@ -72,7 +73,7 @@
 <div class="scroll"><table id="mt"></table></div>
 <p id="surplus"></p>
 <h3>الإيجار والمتبقي شهرياً حسب المدينة</h3>
-<svg class="line" id="cities" role="img" aria-label="المتبقي شهرياً حسب المدينة"></svg>
+<div id="cities"></div>
 <p class="note">لا يُحسب مخصص الأطفال من الدولة، فهو يختلف بين البلدان وقد يخفف التكلفة. التأمين الصحي والتقاعد مخصومان من الراتب الصافي.</p>
 
 <h2 id="divorce">خامساً: الطلاق</h2>
@@ -105,10 +106,8 @@ function donut(sv,lg,items,total,lbl){
   $(lg).innerHTML=items.map(x=>`<li><i style="background:${x[2]}"></i>${x[0]}: ${E(x[1])} (${total?Math.round(x[1]/total*100):0}%)</li>`).join("");
 }
 function bars(id,rows,hi){
-  const W=600,mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));let s="";
-  rows.forEach((r,i)=>{const y=i*48+4,w=Math.max(3,Math.abs(r[1])/mx*(W-12));
-    s+=`<text x="${W-6}" y="${y+14}" text-anchor="end">${r[0]}: ${E(r[1])}</text><rect x="${W-6-w}" y="${y+20}" width="${w}" height="16" rx="3" fill="${r[1]<0?"#b5523b":i===hi?"#0b3d5c":"#8a97a3"}"/>`;});
-  $(id).setAttribute("viewBox",`0 0 ${W} ${rows.length*48+6}`);$(id).innerHTML=s;
+  const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));
+  $(id).innerHTML=rows.map((r,i)=>`<div class="hb"><div class="hl">${r[0]}: <b>${r[1]<0?"عجز "+E(-r[1]):E(r[1])}</b></div><div class="hbar"><i style="width:${Math.max(2,Math.abs(r[1])/mx*100)}%;background:${r[1]<0?"#b5523b":i===hi?"#0b3d5c":"#8a97a3"}"></i></div></div>`).join("");
 }
 const costOf=(bi,s)=>{const b=BRIDE_EU[bi],dc=DOCS_EU[$("d").value],gold=b[2]*num("gp"),fu=FURN_EU[$("f").value][1],fs=FSHARE_EU[$("fs").value][1];
   const items=[["المهر المقدم",b[1],COL[0]],["الذهب",gold,COL[1]],["العرس والضيافة",b[3],COL[2]],["فستان وخواتم",b[4],COL[3]],["تصوير",b[5],COL[8]],["الأوراق والإجراءات",dc[1],COL[4]],["العفش (حصتك)",fu*(1-fs),COL[5]]];
@@ -134,10 +133,13 @@ function calc(){
   // خط الادخار
   const ok=y!==null&&y>0;$("line").style.display=ok?"":"none";
   $("lnote").textContent=ok?`تبدأ بـ ${E(have)} (مدخراتك وهداياك) وتصل إلى ${E(C)} بعد نحو ${y.toFixed(1)} سنة بادخار ${E(save)} شهرياً.`:(y===0?"مبارك! مدخراتك تكفي، ويمكنك الزواج متى أردت.":"لا يوجد ادخار، فلا يمكن رسم الخط.");
-  if(ok){const W=600,L=70,R=580,T=25,B=250,X=t=>L+t/y*(R-L),Y=v=>B-v/C*(B-T);
-    let s=`<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#ccc"/><line x1="${L}" x2="${R}" y1="${Y(C)}" y2="${Y(C)}" stroke="#c9a227" stroke-dasharray="6 4"/><text x="${L-6}" y="${Y(C)+4}" text-anchor="end">${E(C)}</text><text x="${L-6}" y="${Y(have)+4}" text-anchor="end">${E(have)}</text><polyline points="${L},${Y(have)} ${R},${Y(C)}" fill="none" stroke="#0b3d5c" stroke-width="4"/><circle cx="${L}" cy="${Y(have)}" r="5" fill="#0b3d5c"/>`;
-    for(const q of [.5,1]){s+=`<circle cx="${X(y*q)}" cy="${Y(have+(C-have)*q)}" r="5" fill="#c9a227"/><text x="${X(y*q)}" y="272" text-anchor="middle">${(y*q).toFixed(1)} سنة</text>`;}
-    $("line").setAttribute("viewBox","0 0 600 300");$("line").innerHTML=s+`<text x="${W/2}" y="294" text-anchor="middle">سنوات الادخار</text>`;}
+  if(ok){const L=84,R=570,T=30,B=240,X=t=>L+t/y*(R-L),Y=v=>B-(v-have)/(C-have)*(B-T);
+    let g=`<text x="${L}" y="16" text-anchor="start">المبلغ المدخر (€)</text><line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#bbb"/><line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="#bbb"/>`,d="";
+    for(const q of [0,.25,.5,.75,1]){const v=have+(C-have)*q,t=y*q;
+      g+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e8ec"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${E(v)}</text><text x="${X(t)}" y="${B+18}" text-anchor="middle">${t.toFixed(1)}</text>`;
+      d+=`<circle cx="${X(t)}" cy="${Y(v)}" r="5" fill="${q===1?"#c9a227":"#0b3d5c"}"/>`;}
+    $("line").setAttribute("viewBox","0 0 600 290");
+    $("line").innerHTML=g+`<polyline points="${L},${Y(have)} ${R},${Y(C)}" fill="none" stroke="#0b3d5c" stroke-width="4"/>`+d+`<text x="${(L+R)/2}" y="${B+42}" text-anchor="middle">سنوات الادخار</text>`;}
   // مقارنة المستويات
   bars("cmp",BRIDE_EU.map((x,i)=>[x[0],costOf(i).total]),bi);
   // السكن خارج الزواج
