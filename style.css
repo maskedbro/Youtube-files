@@ -56,3 +56,18 @@ svg.line{width:100%;height:auto;display:block}svg.line text{font:12px "Noto Nask
 @media(max-width:720px){.sbar.show{display:grid}body{padding-bottom:64px}main{padding:6px 12px 40px}h2{font-size:21px}}
 h4{margin:14px 0 2px;font-size:16px;color:var(--m)}
 tr.cat td{font-weight:700}tr.sub td{color:var(--m);font-size:14px;padding-right:22px}
+tr.grp td{background:#e8f1f8;color:var(--n);font-weight:700}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px;vertical-align:-1px}
+html{scroll-behavior:smooth}h2{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.side{position:fixed;left:10px;top:50%;transform:translateY(-50%);height:min(56vh,420px);width:22px;z-index:8;opacity:0;pointer-events:none;transition:opacity .25s}
+.side.show{opacity:1;pointer-events:auto}
+.side .trk{position:absolute;left:9px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--l);overflow:hidden}
+.side .fill{width:100%;height:0;background:var(--g)}
+.side a{position:absolute;left:0;width:22px;height:22px;margin-top:-11px;display:block}
+.side a i{position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--n);transition:transform .15s,background .15s}
+.side a.on i{background:var(--g);border-color:var(--g);transform:scale(1.35)}
+.side a span{position:absolute;left:28px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--n);color:#fff;font-size:13px;line-height:1.5;padding:1px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .15s}
+.side a:hover span,.side a:focus span{opacity:1}
+@media(min-width:1300px){.side a.on span{opacity:1}}
+@media(max-width:720px){.side{left:1px;width:12px}.side .trk{left:4px;width:3px}.side a{width:12px}.side a i{left:2px;top:7px;width:8px;height:8px;border-width:1.5px}.side a span{left:16px}}

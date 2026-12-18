@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <title>حاسبة تكاليف الزواج</title>
 </head>
 <body>
@@ -75,8 +75,7 @@
 <h3>أين يذهب المال؟</h3>
 <p class="note">مرتبة تنازلياً بحسب النسبة: المجموعات من الأكبر إلى الأصغر، وكذلك البنود داخل كل مجموعة.</p>
 <div class="donut"><svg id="pie" viewBox="0 0 42 42" role="img" aria-label="توزيع التكاليف"></svg><ul id="leg"></ul></div><p class="note" id="pn1"></p>
-<h3>مجموع طلبات الفتاة وأهلها</h3>
-<div class="scroll"><table id="girlt"></table></div>
+<div class="scroll"><table id="spt"></table></div>
 <h3>مرونة طلبات الفتاة</h3>
 <p class="note">كيف تتغير تكلفة الزواج لو اختلفت طلبات الفتاة، مع بقاء باقي اختياراتك كما هي.</p>
 <div class="scroll"><table id="flex"></table></div>
@@ -122,8 +121,9 @@
 <p class="center"><a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a></p>
 </main>
 </div>
+<nav class="side" id="side" aria-label="موضعك في الصفحة"><div class="trk"><div class="fill" id="sfill"></div></div></nav>
 <div class="sbar" id="sbar"><div>التكلفة<b id="sb1"></b></div><div>المدة<b id="sb2"></b></div><div>العمر<b id="sb3"></b></div></div>
-<script src="data.js?v=14"></script>
+<script src="data.js?v=15"></script>
 <script>
 const $=id=>document.getElementById(id),num=id=>Math.max(0,+$(id).value||0),fmt=n=>Math.round(n).toLocaleString("en-US");
 for(const a in AREAS)$("area").add(new Option(a,a,false,a==="دمشق - متوسطة"));
@@ -202,7 +202,10 @@ function calc(){
   grp.sort((p,q)=>gsum(q[1])-gsum(p[1]));
   let at=0;const groups=grp.map(([t,a])=>{const r=[t,at,at+a.length];at+=a.length;return r;});
   donut("pie","leg",grp.flatMap(x=>x[1]),C,COL,groups);
-  $("girlt").innerHTML=row(["البند","المبلغ ($)","من تكلفة الزواج"],"","th")+b.girl.map(x=>row([x[0],fmt(x[1]),Math.round(x[1]/C*100)+"%"])).join("")+row(["مجموع طلبات الفتاة وأهلها",fmt(G),Math.round(G/C*100)+"%"],"sum");
+  const pp=v=>C?Math.round(v/C*100)+"%":"—";
+  $("spt").innerHTML=row(["البند","المبلغ ($)","من تكلفة الزواج"],"","th")
+    +grp.map(([t,a])=>row([t,fmt(gsum(a)),pp(gsum(a))],"grp")+a.map(x=>row([`<i class="sw" style="background:${x[2]}"></i>${x[0]}`,fmt(x[1]),pp(x[1])],"sub")).join("")).join("")
+    +row(["تكلفة الزواج الكلية",fmt(C),"100%"],"sum");
   $("flex").innerHTML=row(["مستوى طلبات الفتاة","مجموع طلباتها ($)","تكلفة الزواج ($)","الفرق عن اختيارك ($)"],"","th")+GIRL.map((gg,i)=>{const bb=i===gi?b:build(i,gg.sep,gg.paid!==undefined?gg.paid:paid,f,gg.grams||num("grams"),gg.fshare!==undefined?gg.fshare:fs,gg.mahr),d=bb.C-C;return row([`${gg.n} (${gg.pct}%)`,fmt(bb.G),fmt(bb.C),i===gi?"اختيارك":(d>0?"أكثر بـ ":"أقل بـ ")+fmt(Math.abs(d))],i===gi?"on":"");}).join("");
   // الخطان: الأزرق للمبلغ الكلي المطلوب منك، والأحمر لطلبات الفتاة وأهلها من ادخارك وحده
   const lucky=y!==null&&y<0.5;
@@ -268,6 +271,21 @@ try{$("guide").open=!localStorage.getItem("mstate")}catch(e){$("guide").open=tru
 calc();
 addEventListener("pageshow",calc);addEventListener("resize",calc);
 new IntersectionObserver(([e])=>$("sbar").classList.toggle("show",!e.isIntersecting)).observe(document.querySelector(".big"));
+// مؤشر موضع الصفحة على الجانب: شريط تقدم مع نقاط للأقسام
+(()=>{const nav=$("side"),secs=[...document.querySelectorAll("main h2")],fill=$("sfill");
+  const dots=secs.map((h,i)=>{if(!h.id)h.id="sec"+i;const t=h.textContent.trim(),a=document.createElement("a"),sp=document.createElement("span");
+    a.href="#"+h.id;a.setAttribute("aria-label",t);a.appendChild(document.createElement("i"));sp.textContent=t.includes(":")?t.split(":").slice(1).join(":").trim():t;a.appendChild(sp);
+    a.addEventListener("click",()=>setTimeout(()=>a.blur(),1500));nav.appendChild(a);return a;});
+  let q=0;
+  const upd=()=>{q=0;const y=scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight);let cur=-1;
+    fill.style.height=Math.min(100,y/max*100)+"%";
+    secs.forEach((h,i)=>{const top=h.getBoundingClientRect().top+y;dots[i].style.top=Math.min(100,top/max*100)+"%";if(top<=y+innerHeight*.35)cur=i;});
+    if(y>=max-4)cur=secs.length-1;
+    dots.forEach((d,i)=>d.classList.toggle("on",i===cur));nav.classList.toggle("show",y>200);};
+  const req=()=>{if(!q)q=requestAnimationFrame(upd)};
+  addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("pageshow",req);
+  new ResizeObserver(req).observe(document.body);upd();
+})();
 // التواريخ الحقيقية من سجل المستودع على GitHub
 (async()=>{
   const show=(id,d)=>$(id).textContent=d?new Date(d).toLocaleDateString("ar-SY",{year:"numeric",month:"long",day:"numeric"}):"يظهر بعد النشر";
