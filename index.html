@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <title>حاسبة تكاليف الزواج</title>
 </head>
 <body>
@@ -34,23 +34,25 @@
 <details class="fold"><summary>ملاحظة عن نسب هذا القسم</summary><div><div class="top">النسب في هذا القسم تخص الشباب <b>المحليين</b> بين 20 و28 سنة وليس المغتربين، وهي تقديرات تقريبية. ويفترض المصروف الشهري أن الشاب <b>يسكن مع أهله</b>.</div></div></details>
 <p class="note">مصروفك الحالي لا يدخل في تكلفة الزواج، بل في حساب المدة فقط.</p>
 <div class="ctl">
-  <div><label for="guy">مستوى الشاب المادي</label><select id="guy"></select><div class="mini" id="guyinfo"></div></div>
+  <div><label for="guy">مستوى الشاب المادي</label><select id="guy"></select><div class="mini" id="guyinfo"></div><div class="mini">يتغير المستوى تلقائياً بحسب الدخل: حتى 225$ كادح، حتى 400$ متوسط، حتى 600$ مرتفع، وما فوق ذلك لص أو منعم.</div></div>
   <div><label for="inc">الدخل الشهري: <output id="incv"></output>$</label><input id="inc" type="range" min="100" max="4000" step="25" value="200"><div class="mini" id="incinfo"></div></div>
-  <div><label for="exp">مصروفك الشهري الحالي: <output id="expv"></output>$</label><input id="exp" type="range" min="0" max="1000" step="5" value="100"><div class="chips" id="expch"></div><div class="mini" id="expinfo"></div></div>
+  <div><label for="exp">مصروفك الشهري الحالي: <output id="expv"></output>$</label><input id="exp" type="range" min="0" max="1000" step="5" value="100"><div class="mini" id="expinfo"></div></div>
   <div><label for="fam">مشاركتك في مصروف أسرتك: <output id="famv"></output>$</label><input id="fam" type="range" min="0" max="300" step="5" value="0"><div class="mini" id="faminfo"></div></div>
-  <div><label for="own">ممتلكات الشاب</label><select id="own"><option value="0">لا يملك بيتاً ولا سيارة</option><option value="1">يملك بيتاً وسيارة</option></select><div class="mini" id="owninfo"></div></div>
+  <div><label for="sav">مدخرات الشاب الحالية: <output id="savv"></output>$</label><input id="sav" type="range" min="0" max="20000" step="50"><div class="mini" id="savinfo"></div></div>
+  <div><label for="ownh">بيت الشاب</label><select id="ownh"><option value="0">لا يملك بيتاً</option><option value="1">يملك بيتاً</option></select><div class="mini" id="ownhinfo"></div></div>
+  <div><label for="ownc">سيارة الشاب</label><select id="ownc"><option value="0">لا يملك سيارة</option><option value="1">يملك سيارة</option></select><div class="mini" id="owncinfo"></div></div>
 </div>
 <h3>منزل الزوجية</h3>
 <div class="ctl">
   <div><label for="area">منطقة سكن الزوجين</label><select id="area"></select></div>
   <div><label for="rent">إيجار المنزل الشهري: <output id="rentv"></output>$</label><input id="rent" type="range" min="0" max="1500" step="10"></div>
-  <div><label for="furn">مستوى الأثاث</label><select id="furn"></select></div>
+  <div><label for="furn">مستوى الأثاث</label><select id="furn"></select><div class="mini" id="furninfo"></div></div>
 </div>
 
 <h2>ثانياً: طلبات العروس وأهلها</h2>
 <div class="ctl">
-  <div><label for="girl">مستوى الطلبات</label><select id="girl"></select><div class="mini">يملأ المهر والذهب وغيرهما تلقائياً.</div></div>
-  <div><label for="mahr">المهر: المقدم ($) والمؤخر مثله</label><input id="mahr" type="number" min="0" step="100"><div class="mini">تغيير المهر يحدّد مستوى الطلبات الأقرب له تلقائياً.</div></div>
+  <div><label for="girl">مستوى الطلبات</label><select id="girl"></select><div class="mini">اختيار المستوى يملأ المهر والذهب، وتغيير المهر أو الذهب يغيّر المستوى تلقائياً.</div></div>
+  <div><label for="mahr">المهر: المقدم ($) والمؤخر مثله: <output id="mahrv"></output>$</label><input id="mahr" type="range" min="0" max="30000" step="500"><div class="mini" id="mahrinfo"></div></div>
   <div><label for="paid">حالة المقدم</label><select id="paid"><option value="1">مقبوض (يُدفع الآن)</option><option value="0">غير مقبوض (دين مؤجل)</option></select></div>
   <div><label for="gmode">الذهب</label><select id="gmode"><option value="0">جزء من المهر</option><option value="1">منفصل عن المهر</option></select></div>
   <div id="gbox"><label for="grams">غرامات الذهب المنفصل (عيار 21)</label><input id="grams" type="number" min="0" value="100"><label for="gprice">سعر الغرام ($)</label><input id="gprice" type="number" min="0" value="107.5"></div>
@@ -60,8 +62,8 @@
 <h2>ثالثاً: دعم الأهل من الطرفين</h2>
 <div class="hint"><b>تنويه:</b> تمت إضافة خيار مشاركة العروس وأهلها في المصاريف لأن هذا الأمر موجود في بعض الأسر. وحسب العرف السائد، العريس وأهله يتكفلون بجميع المصاريف، ويمكن استخدام هذا الخيار حسب الحاجة.</div>
 <div class="ctl">
-  <div><label for="have">مدخرات ومساعدة أهل الشاب ($)</label><input id="have" type="number" min="0"></div>
-  <div><label for="gifts">النقوط وهدايا الأقارب والأصدقاء ($)</label><input id="gifts" type="number" min="0"></div>
+  <div><label for="have">مساعدة أهل الشاب (دون المدخرات): <output id="havev"></output>$</label><input id="have" type="range" min="0" max="20000" step="100"><div class="mini" id="haveinfo"></div></div>
+  <div><label for="gifts">النقوط وهدايا الأقارب والأصدقاء: <output id="giftv"></output>$</label><input id="gifts" type="range" min="0" max="10000" step="50"><div class="mini" id="giftinfo"></div></div>
   <div><label for="fshare">مشاركة العروس وأهلها في العفش</label><select id="fshare"></select><div class="mini" id="fsinfo"></div></div>
 </div>
 
@@ -72,7 +74,7 @@
 <p class="note center">متوسط عمر زواج الشباب حالياً بين 28 و32 سنة تقريباً.</p>
 <h3>أين يذهب المال؟</h3>
 <p class="note">مرتبة تنازلياً بحسب النسبة داخل كل مجموعة: طلبات العروس وأهلها، ثم المنزل والعفش، ثم باقي التكاليف.</p>
-<div class="donut"><svg id="pie" viewBox="0 0 42 42" role="img" aria-label="توزيع التكاليف"></svg><ul id="leg"></ul></div>
+<div class="donut"><svg id="pie" viewBox="0 0 42 42" role="img" aria-label="توزيع التكاليف"></svg><ul id="leg"></ul></div><p class="note" id="pn1"></p>
 <h3>مجموع طلبات الفتاة وأهلها</h3>
 <div class="scroll"><table id="girlt"></table></div>
 <h3>مرونة طلبات الفتاة</h3>
@@ -115,13 +117,13 @@
 <h3>توزيع المصروف الشهري</h3>
 <p class="note">مرتبة تنازلياً من الأكثر إلى الأقل.</p>
 <div class="scroll"><table id="mt"></table></div>
-<div class="donut"><svg id="pie2" viewBox="0 0 42 42" role="img" aria-label="توزيع المصاريف الشهرية"></svg><ul id="leg2"></ul></div>
+<div class="donut"><svg id="pie2" viewBox="0 0 42 42" role="img" aria-label="توزيع المصاريف الشهرية"></svg><ul id="leg2"></ul></div><p class="note" id="pn2"></p>
 <p id="surplus"></p>
 <p class="center"><a class="btn" href="mahr.ods" download>تحميل الحاسبة (ODS)</a></p>
 </main>
 </div>
 <div class="sbar" id="sbar"><div>التكلفة<b id="sb1"></b></div><div>المدة<b id="sb2"></b></div><div>العمر<b id="sb3"></b></div></div>
-<script src="data.js?v=13"></script>
+<script src="data.js?v=14"></script>
 <script>
 const $=id=>document.getElementById(id),num=id=>Math.max(0,+$(id).value||0),fmt=n=>Math.round(n).toLocaleString("en-US");
 for(const a in AREAS)$("area").add(new Option(a,a,false,a==="دمشق - متوسطة"));
@@ -130,26 +132,27 @@ FSHARE.forEach((f,i)=>$("fshare").add(new Option(`${f[1]} (${f[2]}%)`,i)));
 WORK.forEach((w,i)=>$("wsel").add(new Option(`${w[0]} (${w[1]}%)`,i)));
 $("wincome").addEventListener("input",()=>{const v=num("wincome");$("wsel").value=v?(v<=140?1:2):0;});
 $("wsel").addEventListener("input",()=>{$("wincome").value=WORK[$("wsel").value][2];calc();});
-const applyGirl=keep=>{const g=GIRL[$("girl").value];if(!keep)$("mahr").value=g.mahr;$("gmode").value=g.sep;if(g.grams)$("grams").value=g.grams;if(g.fshare!==undefined)$("fshare").value=FSHARE.findIndex(r=>r[0]===g.fshare);if(g.paid!==undefined)$("paid").value=g.paid;};
-const lvl=m=>{const c=+$("girl").value;if(GIRL[c].mahr===m)return c;let b=0;GIRL.forEach((g,i)=>{if(Math.abs(g.mahr-m)<Math.abs(GIRL[b].mahr-m))b=i;});return b;};
-$("mahr").addEventListener("input",()=>{const b=lvl(num("mahr"));if(b!==+$("girl").value){$("girl").value=b;applyGirl(true);}});
+const applyGirl=()=>{const g=GIRL[$("girl").value];$("mahr").value=g.mahr;$("gmode").value=g.sep;if(g.grams)$("grams").value=g.grams;if(g.paid!==undefined)$("paid").value=g.paid;};
+const effM=()=>num("mahr")+(+$("gmode").value?num("grams")*num("gprice"):0),lvlOf=E=>E<=3000?0:E<=6000?1:E<=10000?2:E<=20000?3:4;
+const syncGirl=()=>{const E=effM();let l=lvlOf(E);if(+$("girl").value===4&&E>12000)l=4;$("girl").value=l;};
+["mahr","gmode","grams","gprice"].forEach(i=>$(i).addEventListener("input",syncGirl));
 $("girl").value=0;applyGirl();$("girl").addEventListener("input",()=>{applyGirl();calc();});
 GUY.forEach((g,i)=>$("guy").add(new Option(g.n+" ("+g.pct+"%)",i)));
-const fillGuy=()=>{const u=GUY[$("guy").value];$("inc").value=u.inc;$("exp").value=u.exp;$("have").value=u.family;$("own").value=u.house?1:0;$("gifts").value=u.gifts;$("guyinfo").innerHTML=`<b>الوضع المادي المتوقع:</b> ${u.d}.<br>دخل نحو ${fmt(u.inc)}$ شهرياً، ومصروف نحو ${fmt(u.exp)}$، ودعم أهل ومدخرات ${fmt(u.family)}$، ونقوط وهدايا ${fmt(u.gifts)}$.`+(u.house?`<br><b>يملك بيتاً (${fmt(u.house)}$) وسيارة (${fmt(u.car)}$)</b>، وقد يكون البيت من دعم أهله أصلاً، فيستطيع تلبية طلب العروس المريخية.`:"");};
+const showGuy=()=>{const u=GUY[$("guy").value];$("guyinfo").innerHTML=`<b>الوضع المادي المتوقع:</b> ${u.d}.<br>دخل نحو ${fmt(u.inc)}$ شهرياً، ومصروف نحو ${fmt(u.exp)}$، ومدخرات ${fmt(u.sv)}$، ودعم أهل ${fmt(u.family)}$، ونقوط وهدايا ${fmt(u.gifts)}$.`+(u.house?`<br><b>يملك بيتاً (${fmt(u.house)}$) وسيارة (${fmt(u.car)}$)</b>، وقد يكون البيت من دعم أهله أصلاً.`:"");};
+const fillGuy=()=>{const u=GUY[$("guy").value];$("inc").value=u.inc;$("exp").value=u.exp;$("sav").value=u.sv;$("have").value=u.family;$("gifts").value=u.gifts;$("ownh").value=u.house?1:0;$("ownc").value=u.car?1:0;showGuy();};
+$("inc").addEventListener("input",()=>{const v=+$("inc").value;$("guy").value=v<=225?0:v<=400?1:v<=600?2:3;showGuy();});
 $("guy").value=1;fillGuy();$("guy").addEventListener("input",()=>{fillGuy();calc();});
-$("owninfo").innerHTML=`تقدير: البيت نحو <b>${fmt(ASSETS.house)}$</b> والسيارة نحو <b>${fmt(ASSETS.car)}$</b> (قد يكون البيت من دعم أهله أصلاً). عند امتلاكهما يغطّي الشاب طلب العروس منهما ولا يُحسب إيجار.`;
-FURN_LEVELS.forEach((n,i)=>$("furn").add(new Option(n,i)));$("furn").value=1;
+$("ownhinfo").innerHTML=`تقدير: نحو <b>${fmt(ASSETS.house)}$</b> (قد يكون من دعم أهله). عند امتلاكه يغطي طلب العروس للبيت ولا يُحسب إيجار.`;$("owncinfo").innerHTML=`تقدير: نحو <b>${fmt(ASSETS.car)}$</b>. عند امتلاكها يغطي طلب العروس للسيارة.`;
+FURN_LEVELS.forEach((n,i)=>$("furn").add(new Option(n.replace(/\s*\(.*\)/,""),i)));$("furn").value=1;
 $("rent").value=AREAS[$("area").value];
 $("area").addEventListener("change",()=>{$("rent").value=AREAS[$("area").value];calc();});
 const row=(c,cls="",t="td")=>`<tr class="${cls}">${c.map(x=>`<${t}>${x}</${t}>`).join("")}</tr>`;
-$("minp").innerHTML=["طعام وشراب","فواتير","مصروف دوري إضافي","مواصلات"].map(c=>`<h4>${c}</h4><div class="ctl">`+MONTHLY.map((m,i)=>m[3]===c?`<div><label for="m${i}">${m[0]}${m[2]>1?` (× ${m[2]} يوماً)`:""} ($)</label><input id="m${i}" type="number" min="0" value="${m[1]}"></div>`:"").join("")+`</div>`).join("");
-const dur=v=>v<1?Math.ceil(v*12)+" شهر":v.toFixed(1)+" سنة",EXPV=[20,50,100,175,300,500];
-$("expch").innerHTML=EXPENSE.map((e,i)=>`<button type="button" data-v="${EXPV[i]}">${e[1]}</button>`).join("");
-$("expch").onclick=e=>{const v=e.target.dataset.v;if(v){$("exp").value=v;calc();}};
+$("minp").innerHTML=["طعام وشراب","فواتير","مصروف دوري إضافي","مواصلات"].map(c=>`<h4>${c}</h4><div class="ctl">`+MONTHLY.map((m,i)=>m[3]===c?`<div><label for="m${i}">${m[0]}: <output id="mo${i}"></output>$${m[2]>1?` يومياً (× ${m[2]})`:""}</label><input id="m${i}" type="range" min="0" max="${m[4]}" step="${m[5]}" value="${m[1]}"></div>`:"").join("")+`</div>`).join("");
+const dur=v=>v<1?Math.ceil(v*12)+" شهر":v.toFixed(1)+" سنة";
 const day=v=>(Math.round(v/30*10)/10).toLocaleString("en-US");
 const COLG=["#b5523b","#d98c3f","#c9a227","#7a3e65","#e08a8a"],COLR=["#0b3d5c","#3f8fb0","#4f8a6d","#8d7bb0","#7d8b99"],COL=[...COLG,...COLR],COLM=["#c9a227","#d98c3f","#b5523b","#7a3e65","#0b3d5c","#4f8a6d","#3f8fb0","#8d7bb0","#e08a8a","#7d8b99"];
 function build(gi,sep,paid,f,grams,fs,mahr){
-  const g=GIRL[gi],oh=+$("own").value,uh=oh?ASSETS.house:0,uc=oh?ASSETS.car:0,rent0=num("rent"),rent=(g.house||uh)?0:rent0,muq=mahr??g.mahr,muakh=muq,gold=sep?(grams??num("grams"))*num("gprice"):0;
+  const g=GIRL[gi],uh=+$("ownh").value?ASSETS.house:0,uc=+$("ownc").value?ASSETS.car:0,rent0=num("rent"),rent=(g.house||uh)?0:rent0,muq=mahr??g.mahr,muakh=muq,gold=sep?(grams??num("grams"))*num("gprice"):0;
   const wv=weddingValues(gi),wed=wv.reduce((a,b)=>a+b,0),clothes=wv[2];
   const girl=[["المهر المقدم",paid?muq:0,COLG[0]],["ذهب منفصل",gold,COLG[1]],["بيت ملك",g.house||0,COLG[2]],["سيارة",g.car||0,COLG[3]],["فستان وتجهيزات العروس",clothes,COLG[4]]];
   const house=[["العفش (حصتك)",furnTotal(f)*(1-fs),COLR[0]],["إيجار سنة",rent*12,COLR[1]],["سمسرة وتأمين",rent*2,COLR[2]]];
@@ -158,10 +161,10 @@ function build(gi,sep,paid,f,grams,fs,mahr){
   const items=[...girl,...house,...other];
   return {g,uh,uc,fs,rent0,rent,muq,muakh,gold,wed,clothes,girl,house,other,items,G:girl.reduce((a,x)=>a+x[1],0),C:items.reduce((a,x)=>a+x[1],0)};
 }
-function donut(sv,lg,items,total,cols,groups){
+function donut(sv,lg,items,total,cols,groups,lbl){
   let off=25,s="";
   items.forEach((x,k)=>{const q=total?x[1]/total*100:0;s+=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="${x[2]||cols[k]}" stroke-width="7" stroke-dasharray="${q} ${100-q}" stroke-dashoffset="${off}"/>`;off-=q;});
-  $(sv).innerHTML=s;
+  const tt=fmt(total)+"$";s+=`<text x="21" y="20.5" text-anchor="middle" font-size="${tt.length>8?3.6:4.4}" font-weight="700" fill="#0b3d5c">${tt}</text><text x="21" y="25" text-anchor="middle" font-size="2.6" fill="#5a6a77">${lbl||"المجموع"}</text>`;$(sv).innerHTML=s;
   const pc=v=>total?Math.round(v/total*100):0,li=(x,k)=>x[1]?`<li><i style="background:${x[2]||cols[k]}"></i>${x[0]}: ${fmt(x[1])}$ (${pc(x[1])}%)</li>`:"";
   $(lg).innerHTML=groups?groups.map(([t,a,z])=>{const sub=items.slice(a,z).reduce((p,x)=>p+x[1],0);return `<li><b>${t}: ${fmt(sub)}$ (${pc(sub)}%)</b></li>`+items.slice(a,z).map((x,k)=>li(x,a+k)).join("");}).join(""):items.map((x,k)=>li(x,k)).join("");
 }
@@ -172,15 +175,22 @@ function calc(){
   const gi=+$("girl").value,g=GIRL[gi],f=+$("furn").value,paid=+$("paid").value,sep=+$("gmode").value;
   $("gbox").style.display=sep?"":"none";
   const fs=FSHARE[+$("fshare").value][0],b=build(gi,sep,paid,f,num("grams"),fs,num("mahr")),{rent0,rent,muq,muakh,gold,wed,clothes,items,G,C}=b;
-  const have=num("have")+num("gifts"),inc=+$("inc").value,save=inc-num("exp")-num("fam"),cover=Math.min(b.uh,b.g.house||0)+Math.min(b.uc,b.g.car||0),need=Math.max(0,C-have-cover);
+  const have=num("have")+num("gifts")+num("sav"),inc=+$("inc").value,save=inc-num("exp")-num("fam"),cover=Math.min(b.uh,b.g.house||0)+Math.min(b.uc,b.g.car||0),need=Math.max(0,C-have-cover);
   const y=need===0?0:save>0?need/save/12:null,yg=save>0?G/save/12:null;
   const S=furnTotal(f)*fs*1.1,need0=Math.max(0,C+S-have-cover),y0=need0===0?0:save>0?need0/save/12:null;
-  $("incv").textContent=fmt(inc);$("rentv").textContent=fmt(rent0);$("expv").textContent=fmt(num("exp"));
-  const own=!!(g.house||b.uh);const an=$("assetnote");an.style.display=cover?"":"none";an.textContent=cover?`يملك الشاب بيتاً وسيارة (قد يكون البيت من دعم أهله أصلاً)، فيغطي منهما ${fmt(cover)}$ من طلبات الفتاة، وتُطرح من المبلغ المطلوب منه.`:"";
+  $("incv").textContent=fmt(inc);
+  {const E=effM(),u0=GUY[+$("guy").value],sg=pick(SAVG,num("sav")),cum=SAVG.slice(0,SAVG.indexOf(sg)+1).reduce((a,x)=>a+x[2],0);
+  $("mahrv").textContent=fmt(num("mahr"));$("savv").textContent=fmt(num("sav"));$("havev").textContent=fmt(num("have"));$("giftv").textContent=fmt(num("gifts"));
+  MONTHLY.forEach((m,i)=>$("mo"+i).textContent=fmt(num("m"+i)));
+  $("mahrinfo").innerHTML=`المهر مع الذهب المنفصل: <b>${fmt(E)}$</b> · يحدد مستوى الطلبات: <b>${GIRL[gi].n}</b><br>المجالات: حتى 3,000$ تاج الرأس، حتى 6,000$ متوسط، حتى 10,000$ مرتفع، حتى 20,000$ لص أو منعم، وأكثر من ذلك العروس المريخية.`;
+  $("savinfo").innerHTML=`<b>${sg[1]}</b> · الفئة تضم <b>${sg[2]}%</b> من الشباب، وتغطي مع ما دونها <b>${cum}%</b> منهم<br>غالبية الشباب (نحو ${SAVG[0][2]+SAVG[1][2]}%) لا تتجاوز مدخراتهم 500$.`;
+  $("haveinfo").innerHTML=`المتوقع لمستوى الشاب المختار: نحو <b>${fmt(u0.family)}$</b>`;$("giftinfo").innerHTML=`المتوقع لمستوى الشاب المختار: نحو <b>${fmt(u0.gifts)}$</b>`;
+  $("furninfo").textContent=(FURN_LEVELS[f].match(/\((.*)\)/)||[])[1]||"";}$("rentv").textContent=fmt(rent0);$("expv").textContent=fmt(num("exp"));
+  const own=!!(g.house||b.uh);$("pn1").textContent=own?"البيت ملك: لا إيجار ولا سمسرة ولا تأمين في هذا التوزيع.":"";;const an=$("assetnote");an.style.display=cover?"":"none";an.textContent=cover?`يملك الشاب ${[b.uh?"بيتاً":"",b.uc?"سيارة":""].filter(Boolean).join(" و")}، فيغطي منهما ${fmt(cover)}$ من طلبات الفتاة، وتُطرح من المبلغ المطلوب منه.`:"";
   $("wait").textContent=(y===null||y>10)?"ملاحظة: مدة الانتظار تتجاوز 10 سنوات؛ إما أنك تختار الظروف أو الشريك الخاطئ، أو أنك ستتزوج في الجنة.":"";
   const ii=incInfo(inc),ei=expInfo(num("exp"));
   $("incinfo").innerHTML=`يعادل نحو <b>${day(inc)}$</b> يومياً<br><b>${ii[1]}</b> · الفئة (${ii[4]}) تضم <b>${ii[2]}%</b> من الشباب، وتغطي مع ما دونها <b>${ii[3]}%</b> منهم`;
-  $("expinfo").innerHTML=`يعادل نحو <b>${day(num("exp"))}$</b> يومياً<br><b>${ei[1]}</b>`;
+  {const ix=EXPENSE.indexOf(ei),lo=ix?Math.round(EXPENSE[ix-1][0]+.01):0,hi=ix<EXPENSE.length-1?Math.round(EXPENSE[ix][0]):0;$("expinfo").innerHTML=`يعادل نحو <b>${day(num("exp"))}$</b> يومياً<br><b>${ei[1]}</b> (${hi?`من ${lo} إلى ${hi}$`:`أكثر من ${lo}$`})`;}
   const fi=famInfo(num("fam"));$("famv").textContent=fmt(num("fam"));
   $("faminfo").innerHTML=`<b>${fi[1]}</b> · فئتك تضم <b>${fi[2]}%</b> من الشباب<br>نحو <b>${FAM_SHARE}%</b> من الشباب يشاركون بشكل ما، ومتوسط مشاركتهم المتوقع نحو <b>${FAM_AVG}$</b> شهرياً`;
   $("faminfo").innerHTML+=+$("fam").max<300?`<br>الحد الأقصى ${fmt($("fam").max)}$ حتى لا يتجاوز مصروفك ومشاركتك دخلك`:"";
@@ -225,15 +235,14 @@ function calc(){
   const nk=+$("kids").value,kcost=num("kcost"),wsE=+$("wmode").value===1?0:Math.min(num("wshare"),num("wincome")),hinc=inc+wsE;
   $("kidv").textContent=nk?nk:"بلا أطفال";$("kcwrap").style.display=nk?"":"none";
   const oth=MONTHLY.reduce((a,m,i)=>a+num("m"+i)*(m[2]||1),0)+rent+nk*kcost;cap("msave",Math.min(500,Math.floor((hinc-oth)/5)*5));const msave=num("msave");
-  [...$("expch").children].forEach((b,i)=>b.classList.toggle("on",expInfo(num("exp"))===EXPENSE[i]));
   const mv=MONTHLY.map((m,i)=>[m[0],num("m"+i)*(m[2]||1),m[3]]);
   const cats=["طعام وشراب","فواتير","مصروف دوري إضافي","مواصلات"].map(c=>{const sub=mv.filter(x=>x[2]===c).sort((a,b)=>b[1]-a[1]);return [c,sub.reduce((a,x)=>a+x[1],0),0,sub];});
-  cats.push(["إيجار"+(own?" (بيت ملك)":""),rent,0,[]],["مصاريف الأطفال الإضافية الكلية",nk*kcost,0,[]],["ادخار شهري",msave,0,[]]);
+  cats.push([own?"إيجار (لا يوجد لأن البيت ملك)":"إيجار",rent,0,[]],["مصاريف الأطفال الإضافية الكلية",nk*kcost,0,[]],["ادخار شهري",msave,0,[]]);
   const month=cats.reduce((a,c)=>a+c[1],0),rest=hinc-month;
   cats.forEach((c,i)=>c[2]=COLM[i]);cats.sort((a,b)=>b[1]-a[1]);
   const pc=(a,t)=>t>0?(Math.round(a/t*1000)/10)+"%":"—";
   $("mt").innerHTML=row(["البند","القيمة ($)","% من المصروف","% من الدخل"],"","th")+cats.map(c=>row([c[0],fmt(c[1]),pc(c[1],month),pc(c[1],hinc)],"cat")+(c[3].length>1?c[3].map(x=>row(["– "+x[0],fmt(x[1]),pc(x[1],month),pc(x[1],hinc)],"sub")).join(""):"")).join("")+row(["المجموع الشهري",fmt(month),"100%",pc(month,hinc)],"sum");
-  donut("pie2","leg2",cats,month,COLM);
+  donut("pie2","leg2",cats,month,COLM,undefined,"شهرياً");$("pn2").textContent=own?"الإيجار غير محسوب لأن البيت ملك.":"";
   const wi=WORK[+$("wsel").value],wsx=pick(WSHARE,num("wshare")),ki=KIDS[Math.min(nk,4)],kc=pick(KCOST,kcost),sv=pick(SAVEB,msave),fo=FSHARE[+$("fshare").value];
   $("wincv").textContent=fmt(num("wincome"));$("wsv").textContent=fmt(num("wshare"));$("kcv").textContent=fmt(kcost);$("msv").textContent=fmt(msave);
   $("winfo").innerHTML=`<b>${wi[0]}</b> · تضم <b>${wi[1]}%</b> من الفتيات<br>نحو <b>${WORK_WORKING}%</b> من الفتيات يعملن، ومتوسط دخل العاملة المتوقع نحو <b>${WORK_AVG}$</b> شهرياً`;
