@@ -73,7 +73,7 @@
 <p id="wait" class="bad center"></p>
 <p class="note center">متوسط عمر زواج الشباب حالياً بين 28 و32 سنة تقريباً.</p>
 <h3>أين يذهب المال؟</h3>
-<p class="note">مرتبة تنازلياً بحسب النسبة داخل كل مجموعة: طلبات العروس وأهلها، ثم المنزل والعفش، ثم باقي التكاليف.</p>
+<p class="note">مرتبة تنازلياً بحسب النسبة: المجموعات من الأكبر إلى الأصغر، وكذلك البنود داخل كل مجموعة.</p>
 <div class="donut"><svg id="pie" viewBox="0 0 42 42" role="img" aria-label="توزيع التكاليف"></svg><ul id="leg"></ul></div><p class="note" id="pn1"></p>
 <h3>مجموع طلبات الفتاة وأهلها</h3>
 <div class="scroll"><table id="girlt"></table></div>
@@ -198,9 +198,11 @@ function calc(){
   $("years").textContent=y===null?"لا يوجد ادخار":y===0?"جاهز الآن":y<1?Math.ceil(y*12)+" شهر":y.toFixed(1)+" سنة";
   $("save").textContent=save>0?"بادخار "+fmt(save)+"$ شهرياً":"مصروفك يساوي دخلك أو يزيد";
   $("age").textContent=y===null?"—":Math.round((21+y)*2)/2+" سنة";$("sb1").textContent=$("total").textContent;$("sb2").textContent=$("years").textContent;$("sb3").textContent=$("age").textContent;
-  const pie=[b.girl,b.house,b.other].map(a=>[...a].sort((p,q)=>q[1]-p[1])).flat();
-  donut("pie","leg",pie,C,COL,[["طلبات العروس وأهلها",0,5],["المنزل والعفش",5,8],["باقي التكاليف",8,10]]);
-  $("girlt").innerHTML=row(["البند","المبلغ ($)","من تكلفة الزواج"],"","th")+b.girl.filter(x=>x[1]).map(x=>row([x[0],fmt(x[1]),Math.round(x[1]/C*100)+"%"])).join("")+row(["مجموع طلبات الفتاة وأهلها",fmt(G),Math.round(G/C*100)+"%"],"sum");
+  const grp=[["طلبات العروس وأهلها",b.girl],["المنزل والعفش",b.house],["باقي التكاليف",b.other]].map(([t,a])=>[t,[...a].sort((p,q)=>q[1]-p[1])]),gsum=a=>a.reduce((p,x)=>p+x[1],0);
+  grp.sort((p,q)=>gsum(q[1])-gsum(p[1]));
+  let at=0;const groups=grp.map(([t,a])=>{const r=[t,at,at+a.length];at+=a.length;return r;});
+  donut("pie","leg",grp.flatMap(x=>x[1]),C,COL,groups);
+  $("girlt").innerHTML=row(["البند","المبلغ ($)","من تكلفة الزواج"],"","th")+b.girl.map(x=>row([x[0],fmt(x[1]),Math.round(x[1]/C*100)+"%"])).join("")+row(["مجموع طلبات الفتاة وأهلها",fmt(G),Math.round(G/C*100)+"%"],"sum");
   $("flex").innerHTML=row(["مستوى طلبات الفتاة","مجموع طلباتها ($)","تكلفة الزواج ($)","الفرق عن اختيارك ($)"],"","th")+GIRL.map((gg,i)=>{const bb=i===gi?b:build(i,gg.sep,gg.paid!==undefined?gg.paid:paid,f,gg.grams||num("grams"),gg.fshare!==undefined?gg.fshare:fs,gg.mahr),d=bb.C-C;return row([`${gg.n} (${gg.pct}%)`,fmt(bb.G),fmt(bb.C),i===gi?"اختيارك":(d>0?"أكثر بـ ":"أقل بـ ")+fmt(Math.abs(d))],i===gi?"on":"");}).join("");
   // الخطان: الأزرق للمبلغ الكلي المطلوب منك، والأحمر لطلبات الفتاة وأهلها من ادخارك وحده
   const lucky=y!==null&&y<0.5;
